@@ -1,5 +1,11 @@
 # Visual lessons
 
+> [!TIP]
+> **Try Trailhead Lab.** Open [the HTML file](trailhead-lab.html), choose
+> **Download raw file** on GitHub, then open it in your browser. Make twelve
+> short decisions across the four tracks and get feedback as you go. The lab
+> runs from the downloaded file with no account or extensions.
+
 Build a small change for a fictional trail noticeboard. Start in GitHub, make the
 change in VS Code, and use Copilot for as much or as little of the work as you need.
 

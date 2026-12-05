@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Trailhead Lab · GitHub, VS Code and Copilot</title>
+  <style>
+    :root {
+      font-family: 'Aptos', 'Segoe UI', system-ui, sans-serif;
+      color: #172923;
+      background: #f5f4ec;
+      --ink: #172923;
+      --muted: #4f6259;
+      --paper: #fffef9;
+      --line: #d7ddd2;
+      --pine: #112d25;
+      --lime: #d7f789;
+      --green: #24583d;
+      --gold: #f9d175;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    a { color: #20553b; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid #3e5ee7; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    code, .mono { font-family: ui-monospace, 'Cascadia Code', monospace; }
+    .skip { position: absolute; top: .7rem; left: 1rem; z-index: 4; padding: .65rem 1rem; background: white; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    .wrap { width: min(1190px, calc(100% - 3.5rem)); margin-inline: auto; }
+    .top { background: var(--pine); color: #eff8eb; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 4.2rem; }
+    .brand { display: inline-flex; gap: .65rem; align-items: center; color: inherit; text-decoration: none; font-weight: 780; letter-spacing: -.025em; }
+    .mark { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: .45rem; color: var(--pine); background: var(--lime); font-size: 1.2rem; }
+    .top nav { display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2rem); font-size: .88rem; font-weight: 630; }
+    .top nav a { color: #e0eee2; text-decoration: none; }
+    .top nav a:hover, .footer a:hover { text-decoration: underline; }
+    .hero { position: relative; overflow: hidden; background: var(--pine); color: #f7fbf0; border-top: 1px solid #325145; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3rem, 6vw, 6.1rem); }
+    .hero h1 { font-size: clamp(3.2rem, 6.8vw, 6.35rem); line-height: .96; letter-spacing: -.059em; margin: 0 0 1.25rem; max-width: 10ch; }
+    .hero h1 em { color: var(--lime); font-style: normal; }
+    .hero p { color: #d1e4d6; margin: 0 0 1.6rem; font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.6; max-width: 38ch; }
+    .action { display: inline-flex; width: fit-content; align-items: center; justify-content: center; gap: .8rem; padding: .78rem 1.05rem; min-height: 2.85rem; border: 1px solid transparent; border-radius: .65rem; text-decoration: none; background: var(--lime); color: var(--pine); font-weight: 770; }
+    .action:hover { background: #e7ffad; }
+    .action.secondary { color: #244b36; background: #ecf4e3; border-color: #cadac3; }
+    .action.secondary:hover { background: #e0efd6; }
+    .action.dark { background: #1e4533; color: #fff; }
+    .action.dark:hover { background: #2c5e45; }
+    .action.dark:disabled { background: #e9eee4; color: #4d6154; }
+    .hero-note { display: block; margin-top: .75rem; color: #bad1c1; font-size: .85rem; }
+    .route { margin: 0; border: 1px solid #557466; border-radius: 1.15rem; overflow: hidden; background: #1b382e; box-shadow: 0 22px 65px #081e16a6; }
+    .route figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.05rem; color: #def1e4; border-bottom: 1px solid #4b6a5d; font-weight: 710; }
+    .route figcaption .mono { font-size: .7rem; color: #d0e495; white-space: nowrap; }
+    .route ol { position: relative; display: grid; gap: .7rem; margin: 0; padding: 1.05rem; list-style: none; background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px); background-size: 19px 19px; }
+    .route ol::before { content: ''; position: absolute; top: 2.65rem; bottom: 2.65rem; left: 2.55rem; border-left: 2px dashed #9bb296; }
+    .route li { position: relative; }
+    .route button { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .7rem; width: 100%; padding: .63rem .62rem; border: 1px solid #4f7062; border-radius: .63rem; background: #294b3e; color: inherit; text-align: left; }
+    .route button:hover { background: #335949; border-color: #9cbd9b; }
+    .top :focus-visible, .hero :focus-visible { outline-color: var(--lime); }
+    .route li:nth-child(2) { margin-left: 7%; }
+    .route li:nth-child(3) { margin-left: 14%; }
+    .route li:nth-child(4) { margin-left: 21%; }
+    .route .step-icon { display: grid; place-items: center; aspect-ratio: 1; background: #d9e8d3; color: var(--pine); border-radius: .45rem; font: 760 .86rem ui-monospace, monospace; }
+    .route li:nth-child(2) .step-icon { background: #c2d7ff; }
+    .route li:nth-child(3) .step-icon { background: #ead9fb; }
+    .route li:nth-child(4) .step-icon { background: var(--gold); }
+    .route li strong { display: block; font-size: .93rem; }
+    .route li small { display: block; color: #d3e6da; margin-top: .1rem; font-size: .76rem; }
+    .route .arrow { color: var(--lime); font-weight: 750; }
+    .lab { padding-block: clamp(2.4rem, 5vw, 4.5rem); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .9rem; margin-bottom: 1.15rem; }
+    .section-heading h2 { margin: 0; letter-spacing: -.055em; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.08; }
+    .section-heading p { margin: .4rem 0 0; color: var(--muted); line-height: 1.5; }
+    .progress-block { flex: 0 1 11rem; display: grid; gap: .3rem; font-size: .83rem; font-weight: 690; }
+    progress { width: 100%; height: .55rem; border: 0; border-radius: 2rem; background: #d9e2d5; accent-color: var(--green); }
+    progress::-webkit-progress-bar { background: #d9e2d5; border-radius: 2rem; }
+    progress::-webkit-progress-value { background: var(--green); border-radius: 2rem; }
+    progress::-moz-progress-bar { background: var(--green); border-radius: 2rem; }
+    .tracks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .72rem; margin-bottom: 1.2rem; }
+    .track { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .65rem; align-items: center; text-align: left; min-height: 4.25rem; padding: .65rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); }
+    .track:hover { border-color: #6f8c7c; }
+    .track[aria-pressed='true'] { box-shadow: inset 0 0 0 1px #397052; border-color: #397052; background: #eef4e4; }
+    .chip { display: grid; place-items: center; min-width: 2rem; height: 2rem; padding-inline: .24rem; border-radius: .48rem; background: var(--tint); font: 740 .9rem ui-monospace, monospace; }
+    .track-name { font-weight: 770; }
+    .track-count { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .station { --tint: #e3efd7; background: var(--paper); border: 1px solid var(--line); border-radius: 1.15rem; box-shadow: 0 15px 32px #1c332610; overflow: hidden; scroll-margin-top: 1rem; }
+    .station-top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding: .72rem 1.05rem; background: #e9ede3; border-bottom: 1px solid var(--line); }
+    .station-top span { font-size: .82rem; font-weight: 720; }
+    .step-selector { display: flex; gap: .35rem; }
+    .step-selector button { width: 2rem; height: 2rem; border: 1px solid #acbbae; border-radius: .45rem; background: #fffefb; color: #274133; font-weight: 750; font-size: .82rem; }
+    .step-selector button[aria-current='step'] { color: #fff; background: #244d38; border-color: #244d38; }
+    .station-grid { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); }
+    .scene { margin: 0; background: #f0f3e8; padding: clamp(1rem, 3vw, 2.05rem); border-right: 1px solid var(--line); }
+    .scene figcaption { display: flex; gap: .5rem; align-items: center; margin-bottom: .95rem; font-weight: 765; font-size: .91rem; }
+    .window { background: #183229; color: #f4fbef; border: 1px solid #183229; border-radius: .82rem; overflow: hidden; box-shadow: 0 8px 18px #18322923; }
+    .window-bar { background: #244639; color: #dcebe1; display: flex; align-items: center; gap: .45rem; padding: .68rem .8rem; border-bottom: 1px solid #4c6a5d; font-size: .74rem; overflow-wrap: anywhere; }
+    .window-dots { color: #caf197; letter-spacing: .14em; white-space: nowrap; }
+    .scene-rows { list-style: none; margin: 0; display: grid; gap: .5rem; padding: .75rem; }
+    .scene-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem .8rem; align-items: center; padding: .62rem .68rem; background: #254439; border: 1px solid #4a675b; border-radius: .5rem; }
+    .scene-rows strong { font-size: .83rem; overflow-wrap: anywhere; }
+    .scene-rows p { grid-column: 1 / -1; line-height: 1.45; color: #dfede4; font-size: .82rem; margin: 0; overflow-wrap: anywhere; }
+    .tag { border-radius: 1rem; padding: .2rem .48rem; font: 735 .68rem ui-monospace, monospace; color: #112d25; background: #dce9dd; text-align: center; }
+    .tag[data-tone='ok'] { background: #d7f789; }
+    .tag[data-tone='warn'] { background: #f9d175; }
+    .tag[data-tone='note'] { background: #d5e0ff; }
+    .scene .transfer { font-size: .84rem; color: #40594b; margin: 1rem 0 0; line-height: 1.55; }
+    .scene-views { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .75rem; }
+    .scene-views button { min-height: 2rem; padding: .3rem .6rem; border: 1px solid #aebeb0; border-radius: .45rem; background: var(--paper); color: #254537; font-size: .78rem; font-weight: 710; }
+    .scene-views button[aria-pressed='true'] { background: #dcebcf; border-color: #698775; }
+    .challenge { padding: clamp(1rem, 3vw, 2.05rem); min-width: 0; }
+    .challenge h3 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.4rem); letter-spacing: -.048em; line-height: 1.08; }
+    .prompt { line-height: 1.52; margin: .62rem 0 1rem; color: #3e5649; }
+    .choices { display: grid; gap: .48rem; }
+    .choice { display: grid; width: 100%; grid-template-columns: 1.65rem minmax(0, 1fr) auto; gap: .57rem; align-items: center; text-align: left; min-height: 2.85rem; padding: .55rem .65rem; border: 1px solid #cfd9cf; border-radius: .58rem; background: white; font-size: .93rem; line-height: 1.35; }
+    .choice:hover { background: #f2f7ee; border-color: #718e79; }
+    .choice .letter { display: grid; place-items: center; min-height: 1.6rem; border-radius: .32rem; background: #e9eee7; color: #324d3d; font: 760 .78rem ui-monospace, monospace; }
+    .choice[data-result='retry'] { border-color: #a97415; background: #fffae9; }
+    .choice[data-result='good'] { border-color: #467957; background: #edf7e0; }
+    .choice[data-result='good'] .letter { background: #3b6545; color: #fff; }
+    .choice-result { color: #285038; font-size: .72rem; font-weight: 750; }
+    .feedback { border: 1px solid #ddd6b1; background: #fff8df; border-radius: .6rem; margin-top: .82rem; padding: .68rem .78rem; min-height: 3.55rem; font-size: .87rem; line-height: 1.48; }
+    .feedback[data-state='good'] { background: #edf6e3; border-color: #c0d8bc; }
+    .feedback[data-state='idle'] { padding: 0; min-height: 0; margin: 0; border: 0; background: transparent; }
+    .feedback p { margin: .16rem 0 0; }
+    details { margin-top: .75rem; color: #355446; font-size: .86rem; line-height: 1.48; }
+    summary { cursor: pointer; font-weight: 735; padding: .15rem 0; }
+    details p { margin: .32rem 0; }
+    .controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem; padding-top: 1rem; }
+    .replay { padding: .35rem .1rem; border: 0; background: transparent; color: #3d5a4a; text-decoration: underline; text-underline-offset: .2em; font-weight: 650; font-size: .85rem; }
+    .completion { padding: 1.35rem; margin-top: 1rem; border-radius: .85rem; background: #e0f0d7; border: 1px solid #acccad; }
+    .completion h3 { margin: 0; letter-spacing: -.02em; }
+    .completion p { margin: .4rem 0 .65rem; line-height: 1.5; }
+    .apply { border-top: 1px solid var(--line); padding-block: 1.9rem 2.65rem; }
+    .apply h2 { margin: 0 0 .5rem; font-size: clamp(1.45rem, 4vw, 2rem); letter-spacing: -.04em; }
+    .apply p { margin: 0 0 .9rem; line-height: 1.5; color: var(--muted); }
+    .apply-links { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .footer { padding: 1.3rem 0; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.5; font-size: .8rem; }
+    .footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .track { grid-template-columns: auto minmax(0, 1fr); }
+      .track-count { grid-column: 2; }
+    }
+    @media (max-width: 670px) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero .wrap, .station-grid { grid-template-columns: 1fr; }
+      .scene { border-right: 0; border-bottom: 1px solid var(--line); }
+      .hero h1 { max-width: 11ch; }
+      .route figcaption { padding: .7rem; }
+      .route ol { padding: .7rem; }
+      .route li:nth-child(n) { margin-left: 0; }
+      .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track { grid-template-columns: auto minmax(0, 1fr) auto; }
+      .track-count { grid-column: auto; }
+    }
+    @media (max-width: 390px) {
+      .track { grid-template-columns: auto minmax(0, 1fr); }
+      .track-count { grid-column: 2; }
+      .top .wrap { min-height: 3.65rem; }
+      .top nav { gap: .65rem; font-size: .8rem; }
+      .route figcaption .mono { white-space: normal; text-align: right; }
+      .choice { grid-template-columns: 1.65rem minmax(0, 1fr); }
+      .choice-result { grid-column: 2; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      button, a { transition: background-color .15s, border-color .15s; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#lab">Skip to the exercises</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">↗</span> Trailhead Lab</a>
+      <nav aria-label="Page"><a href="#lab">Exercises</a><a href="#practice">Practice repo</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <div>
+          <h1 id="page-title">Learn by<br><em>shipping.</em></h1>
+          <p>Take a small change from an idea to a live website. Practice GitHub, VS Code and Copilot through the decisions you make along the way.</p>
+          <a class="action" id="start" href="#lab">Start the first exercise <span aria-hidden="true">↘</span></a>
+          <small class="hero-note">12 short challenges · About 20 minutes · No sign-in</small>
+        </div>
+        <figure class="route">
+          <figcaption>Trail noticeboard <span class="mono">VISITING HOURS</span></figcaption>
+          <ol>
+            <li><button type="button" data-track="0"><span class="step-icon" aria-hidden="true">#</span><span><strong>GitHub</strong><small>Check what can ship</small></span><span class="arrow" aria-hidden="true">↘</span></button></li>
+            <li><button type="button" data-track="1"><span class="step-icon" aria-hidden="true">&lt;&gt;</span><span><strong>VS Code</strong><small>Read a diff before you commit</small></span><span class="arrow" aria-hidden="true">↘</span></button></li>
+            <li><button type="button" data-track="2"><span class="step-icon" aria-hidden="true">_</span><span><strong>Copilot</strong><small>Give the assistant a clear task</small></span><span class="arrow" aria-hidden="true">↘</span></button></li>
+            <li><button type="button" data-track="3"><span class="step-icon" aria-hidden="true">∴</span><span><strong>AI choices</strong><small>Choose effort and verify the answer</small></span><span class="arrow" aria-hidden="true">↘</span></button></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+    <section class="lab wrap" id="lab" aria-labelledby="lab-title">
+      <div class="section-heading">
+        <div><h2 id="lab-title" tabindex="-1">Make the call</h2><p>Pick a topic, look at the evidence and decide what to do next.</p></div>
+        <label class="progress-block" id="progress-label" hidden><span id="progress-text"></span><progress id="progress" value="0" max="12"></progress></label>
+      </div>
+      <noscript><p>To play the challenges, enable JavaScript. You can also use the <a href="https://github.com/JeanKadang/DOC-GitHub-Practice-Skills/tree/main/education">text-based training</a>.</p></noscript>
+      <div class="tracks" id="tracks" aria-label="Choose a course topic" role="group"></div>
+      <article class="station" aria-labelledby="challenge-title" id="station" hidden>
+        <header class="station-top"><span id="position"></span><div class="step-selector" id="steps" role="group" aria-label="Choose an exercise"></div></header>
+        <div class="station-grid">
+          <figure class="scene">
+            <figcaption id="scene-title"></figcaption>
+            <div class="window"><div class="window-bar"><span class="window-dots" aria-hidden="true">●●●</span><span class="mono" id="scene-surface"></span></div><ul class="scene-rows" id="scene-rows"></ul></div>
+            <div class="scene-views" id="scene-views" role="group" aria-label="Compare the situation and outcome" hidden>
+              <button id="scene-before" type="button" aria-pressed="true">Starting state</button>
+              <button id="scene-after" type="button" aria-pressed="false">After your choice</button>
+            </div>
+            <p class="transfer" id="scene-hint"></p>
+          </figure>
+          <div class="challenge">
+            <h3 id="challenge-title" tabindex="-1"></h3>
+            <p class="prompt" id="prompt"></p>
+            <div id="choices" class="choices" role="group" aria-labelledby="challenge-title" aria-describedby="prompt"></div>
+            <div id="feedback" class="feedback" data-state="idle" role="status" aria-atomic="true"></div>
+            <details id="depth" hidden><summary>Why this matters in a real project</summary><p id="explanation"></p><a id="reference"></a></details>
+            <div class="controls"><button class="replay" id="reset" type="button" hidden>Reset progress</button><button class="action dark" id="next" type="button" disabled>Next challenge <span aria-hidden="true">→</span></button></div>
+          </div>
+        </div>
+      </article>
+      <section class="completion" id="completion" aria-labelledby="completion-title" hidden>
+        <h3 id="completion-title" tabindex="-1">You made all 12 calls.</h3>
+        <p>Try the same decisions in a practice repo. Carry over one habit: check the diff, ask for evidence or confirm the package ID.</p>
+        <a href="#practice">Choose a hands-on exercise ↓</a>
+      </section>
+    </section>
+    <section class="apply wrap" id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">Try it with real tools</h2>
+      <p>Use a practice repository for your first commit and pull request. Read the AI prerequisite before the Copilot exercises.</p>
+      <div class="apply-links">
+        <a class="action secondary" href="https://github.com/JeanKadang/DOC-GitHub-Practice-Skills/blob/main/education/1_beginners/module-1-1-getting-started.md">Make your first pull request</a>
+        <a class="action secondary" href="https://github.com/JeanKadang/DOC-GitHub-Practice-Skills/blob/main/education/0_prerequisites/module-0-6-what-is-an-llm-assistant.md">Read the AI prerequisite</a>
+        <a class="action secondary" href="https://github.com/JeanKadang/DOC-GitHub-Practice-Skills/tree/main/education">Browse the full course</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>Fictional practice scenarios. Progress stays in this browser when storage is available.</span><a href="#top">Back to top ↑</a></div></footer>
+  <script>
+    'use strict';
+    const sources = {
+      rules: ['GitHub · Rulesets', 'https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets'],
+      artifact: ['GitHub · Workflow artifacts', 'https://docs.github.com/en/actions/tutorials/store-and-share-data'],
+      environment: ['GitHub · Deployment environments', 'https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments'],
+      git: ['VS Code · Source Control', 'https://code.visualstudio.com/docs/sourcecontrol/overview'],
+      github: ['VS Code · Work with GitHub', 'https://code.visualstudio.com/docs/sourcecontrol/github'],
+      agents: ['VS Code · AI features', 'https://code.visualstudio.com/docs/agents/reference/ai-features-cheat-sheet'],
+      context: ['VS Code · Context', 'https://code.visualstudio.com/docs/agents/concepts/context'],
+      permissions: ['VS Code · Approvals and permissions', 'https://code.visualstudio.com/docs/agents/run/approvals'],
+      models: ['GitHub · Model comparison', 'https://docs.github.com/en/copilot/reference/ai-models/model-comparison'],
+      effort: ['VS Code · Models and effort', 'https://code.visualstudio.com/docs/agent-customization/language-models#configure-thinking-effort-and-context-size'],
+    };
+    const tracks = [
+      {name: 'GitHub', icon: '#', tint: '#dcebcf', lessons: [
+        {
+          title: 'The build is green. Can you merge?', scene: 'Pull request status', surface: 'GitHub / Pull request',
+          prompt: 'The visiting-hours page looks right. The default branch requires both checks below. What would you do first?',
+          rows: [['Site build', 'Passed', 'ok', 'The HTML was built successfully.'], ['Link check', 'Failed', 'warn', 'Home refers to hour.html; the file is hours.html.']],
+          hint: 'Use the failing check to locate the smallest useful fix.',
+          answers: [['Rerun the same checks before looking at the diff.', 'A rerun can help with an intermittent failure. Here the log gives a specific filename to inspect first.'], ['Fix the link, then check the new run on the updated PR.', 'Exactly. Fix the mismatch, then confirm the current commit passed both checks.'], ['Release the build and report the link as a separate task.', 'The link is part of this change, and the required check gives you evidence it is broken. Resolve it in the PR.']],
+          correct: 1, why: 'Rulesets can require named checks before a protected branch accepts changes. A milestone groups work toward a release; it does not enforce those checks.', source: 'rules',
+        },
+        {
+          title: 'Choose the package to release', scene: 'Two ZIP files', surface: 'GitHub / Actions and Releases',
+          prompt: 'Both archives came from the same commit, but only one went through CI. Which one goes into the release?',
+          rows: [['CI package', 'Tested', 'ok', 'Built in a recorded workflow run. The ZIP has a recorded SHA-256 checksum.'], ['Local ZIP', 'Rebuilt', 'note', 'Same source commit. The resulting ZIP has not gone through those checks.']],
+          hint: 'The commit identifies the source. The checksum identifies the ZIP bytes.',
+          answers: [['Use the local ZIP because its source commit matches.', 'Matching source commits are useful, but they do not prove that the two ZIPs contain the same bytes.'], ['Rebuild again when production is ready.', 'Rebuilding creates another candidate that needs its own verification. The existing CI package already has that evidence.'], ['Attach the tested CI package and record its checksum.', 'That keeps the release tied to the exact archive CI tested. Use that same package for deployment.']],
+          correct: 2, why: 'A workflow artifact is output from a particular run. A release attaches a version and notes to what you distribute. Deployment is the separate action of putting that package into an environment.', source: 'artifact',
+        },
+        {
+          title: 'The test site returns 404', scene: 'Deployment health check', surface: 'GitHub / Deployment summary',
+          prompt: 'The backup was verified before the test deployment. The homepage loads, but the new page is missing. What happens next?',
+          rows: [['TEST / home', '200 OK', 'ok', 'The first page is reachable.'], ['TEST / hours.html', '404', 'warn', 'The new route is missing.'], ['Previous TEST site', 'Backup ready', 'note', 'The previous package is available.']],
+          after: [['TEST / previous version', 'Restored', 'ok', 'Verify the previous homepage works again.'], ['Failed package', 'Recorded', 'note', 'Keep the package ID and failed URL for investigation.'], ['Production', 'No promotion', 'note', 'The previous approved package is still live.']],
+          hint: 'A successful homepage check does not tell you whether the change works.',
+          answers: [['Restore and verify the previous TEST site, then investigate.', 'Yes. Record the failed URL and package ID, restore TEST, and keep production on its approved package.'], ['Deploy to production and compare the two URLs.', 'A production comparison would expose a candidate that failed TEST. Investigate the failed deployment with the evidence you already have.'], ['Check whether the homepage is still online and mark TEST successful.', 'You verified one page. The new route is part of the acceptance criteria and still needs attention.']],
+          correct: 0, why: 'Separate environments allow separate settings and deployment controls. Keep the backup, route checks and decision to promote in the deployment record.', source: 'environment',
+        },
+      ]},
+      {name: 'VS Code', icon: '<>', tint: '#dbe6ff', lessons: [
+        {
+          title: 'Pick the right working copy', scene: 'Editor workspace', surface: 'VS Code / Explorer and Source Control',
+          prompt: 'You created the issue in GitHub and have the clone URL. What should you verify before typing?',
+          rows: [['Repository on GitHub', 'Remote', 'note', 'The Code menu shows the clone URL.'], ['Explorer', 'No folder', 'warn', 'The current VS Code window has no repository open.']],
+          hint: 'The editor works on a folder on your machine.',
+          answers: [['Paste the clone URL into a new HTML file.', 'The URL identifies the repository to Git. Create or edit HTML inside the local clone.'], ['Clone, open the repository folder and verify the current branch.', 'Good. You can see the expected files and a clean Source Control view before you create your practice branch.'], ['Create an unrelated folder with a copy of index.html.', 'That can preview the HTML. A clone also gives you branch history and a remote for the PR.']],
+          correct: 1, why: 'Browser GitHub hosts the shared repository. VS Code shows the files and Git state in your local folder. A commit becomes available on GitHub when you push it.', source: 'github',
+        },
+        {
+          title: 'Review the diff before staging', scene: 'Saved changes', surface: 'VS Code / Source Control',
+          prompt: 'Your issue asks for a link to the hours page and to keep the Updates section. Which step keeps the change reviewable?',
+          rows: [['+ index.html', 'In scope', 'ok', '<a href="hours.html">Visiting hours</a>'], ['+ hours.html', 'In scope', 'ok', 'Adds the hours and a link home.'], ['− index.html', 'Needs review', 'warn', 'Removes the existing Updates heading.']],
+          hint: 'The plus and minus record what changed. Read removed lines as carefully as additions.',
+          answers: [['Stage everything because the new link is present.', 'The link is right. The removed Updates heading would still violate a criterion if you staged the whole diff.'], ['Discard every file and start over.', 'Starting over would work, but the two useful changes can be kept. Fix the small part that is out of scope.'], ['Restore Updates, reread the diff, then stage the intended files.', 'Right. The new links and the original update can both survive. Stage the reviewed state and preview both pages.']],
+          correct: 2, why: 'The diff is your evidence of what changed. Staging selects what the next commit includes. Checking the staged diff catches mistakes before they leave the editor.', source: 'git',
+        },
+        {
+          title: 'Keep an edit out of the commit', scene: 'Staged changes', surface: 'VS Code / Staged Changes',
+          prompt: 'You staged a sentence you still want to think about. Keep it in the editor and leave it out of the next commit. Which action fits?',
+          rows: [['README.md', 'Staged', 'note', '+ The trail may close earlier in winter.'], ['Next commit', 'Pending', 'warn', 'Currently includes the staged README.']],
+          after: [['README.md', 'Changes', 'note', '+ The trail may close earlier in winter.'], ['Staged Changes', 'Empty', 'ok', 'The text is still in the file and is out of the next commit.']],
+          hint: 'Choose what you want the file to look like after the action.',
+          answers: [['Unstage README.md.', 'Yes. The edit stays in the working copy and moves out of Staged Changes.'], ['Discard Changes on README.md.', 'Discard is for edits you are ready to lose. Unstaging preserves your text.'], ['Push the branch first.', 'Push shares commits that already exist. It does not change what is staged locally.']],
+          correct: 0, why: 'Unstage changes what is selected for commit. Discard replaces local edits, and revert creates a new commit to reverse earlier work. Pick the operation that matches the state you want.', source: 'git',
+        },
+      ]},
+      {name: 'Copilot', icon: '_', tint: '#efe0fb', lessons: [
+        {
+          title: 'Understand the change before editing', scene: 'Your task in Chat', surface: 'VS Code / Copilot',
+          prompt: 'You want to agree on which two files should change and how to verify the result. Which first request gives you a useful checkpoint?',
+          rows: [['Goal', 'Defined', 'ok', 'Add a visiting-hours page with links in both directions.'], ['Workspace', 'Clean', 'note', 'No edits have been approved yet.']],
+          hint: 'The task has a design decision before it has a code change.',
+          answers: [['Request an edit across the whole site right away.', 'An editing session can help once you know the scope. Agreeing on the files first makes its output easier to review.'], ['Use Plan or ask for a read-only plan with browser checks.', 'Yes. Review the proposed files and checks, then decide when to apply the edit.'], ['Wait for inline completions to infer the whole issue.', 'Inline suggestions are useful near the cursor. A short plan is easier to compare with the full set of criteria.']],
+          correct: 1, why: 'Ask helps you understand, Plan helps you agree on an approach, and Agent can make edits and use tools within its permissions. Choose a mode according to the stage of the task.', source: 'agents',
+        },
+        {
+          title: 'Give Copilot just enough context', scene: 'Files available in the workspace', surface: 'VS Code / Add Context',
+          prompt: 'The task changes index.html and adds hours.html. The learner repo also has unrelated practice notes. What should you include?',
+          rows: [['index.html', 'Relevant', 'ok', 'Contains the existing Updates section and the home page structure.'], ['Acceptance criteria', 'Relevant', 'ok', 'Two links, the hours text and preservation of Updates.'], ['Unrelated notes', 'Outside scope', 'note', 'Not needed to explain or verify this edit.']],
+          hint: 'Attach the evidence the assistant needs to make and check the change.',
+          answers: [['Attach the entire workspace so nothing is missed.', 'More context can help a broad investigation. This task already has a smaller set of files and criteria that explain it.'], ['Send only “add the hours page” and accept what comes back.', 'That gives the goal but leaves key behavior unspecified. Include the link text, destination and what should stay on the page.'], ['Attach index.html and provide the issue criteria and file limits.', 'Exactly. This gives the assistant a useful starting point and gives you a boundary for reviewing the diff.']],
+          correct: 2, why: 'Context is what the assistant can use to answer or act. Working in an approved account and attaching the minimum relevant files makes the prompt easier to verify.', source: 'context',
+        },
+        {
+          title: 'The agent asks to install a package', scene: 'Tool approval', surface: 'VS Code / Copilot permissions',
+          prompt: 'The task only needs two static HTML files. Copilot asks to install a package for a preview. How would you respond?',
+          rows: [['Agreed scope', 'Two files', 'ok', 'Edit index.html and add hours.html. Preview both locally.'], ['Proposed command', 'Approval needed', 'warn', 'Install a preview dependency.']],
+          after: [['Proposed command', 'Declined', 'note', 'No package installation is needed for this exercise.'], ['HTML preview', 'Ready to check', 'ok', 'Use your browser to follow the Home and Visiting hours links.']],
+          hint: 'Compare the proposed action with what the task actually needs.',
+          answers: [['Decline the install and open the HTML files in a browser.', 'Good. That validates both links without an extra dependency. Ask for the smaller approach and review the diff.'], ['Approve because the model recommended it.', 'The suggestion may be convenient. A tool request still needs to fit the task and the permissions you intended.'], ['Increase Thinking so the installation becomes safe.', 'Thinking changes reasoning effort. Tool approvals are a different control. Review the action itself.']],
+          correct: 0, why: 'The model can propose a tool action. Approval controls whether it can run. Review the exact command, purpose and scope before allowing work in a shared repository.', source: 'permissions',
+        },
+      ]},
+      {name: 'AI choices', icon: '∴', tint: '#f9e6b3', lessons: [
+        {
+          title: 'Choose effort for the task', scene: 'Two tasks in the queue', surface: 'Copilot / Model picker',
+          prompt: 'You have a heading typo and an intermittent deployment failure. Which setup gives each task a proportionate first pass?',
+          rows: [['Fix a typo', 'Small', 'ok', 'One line. Easy to check in the diff.'], ['Diagnose a deployment', 'Uncertain', 'warn', 'Several plausible causes. Logs and package IDs are available.']],
+          hint: 'Availability and effort levels vary by model, account and editor.',
+          answers: [['Use the highest effort for both.', 'Higher effort is worth trying on difficult reasoning. It can cost more time or usage without adding value to a typo.'], ['Use a fast or default choice for the typo. Give a reasoning model the deployment evidence.', 'Right. Start from the evidence and raise effort only if the task still needs deeper analysis.'], ['Pick a single model based on its provider and use it for everything.', 'A familiar model is a reasonable starting point. Use the actual task, supported features and verification cost to decide.']],
+          correct: 1, why: 'Choose a named model or Auto in the picker. On models that expose effort, look in the model configuration. Thinking is separate from model choice, available context and tool permissions.', source: 'effort',
+        },
+        {
+          title: 'Compare one thing at a time', scene: 'Proposed model comparison', surface: 'AI lab / Run settings',
+          prompt: 'You want to learn whether higher Thinking helped on one task. Which comparison makes that easiest to judge?',
+          rows: [['Run A', 'Default effort', 'note', 'Same named model, prompt, evidence and Ask setup.'], ['Run B', 'Higher effort', 'note', 'Choose what else changes before you compare.']],
+          hint: 'Judge both outputs using criteria you wrote before running the test.',
+          answers: [['Switch model and attach a new file to Run B.', 'That comparison might improve the answer, but you would not know which of three changes helped.'], ['Repeat in the same chat with a more detailed follow-up.', 'Useful for getting work done. A follow-up also changes the conversation context, so it is a weaker effort comparison.'], ['Use fresh chats with the same model, prompt and evidence. Change only effort.', 'Exactly. Score both against the same criteria, record the time and repeat before making broader claims.']],
+          correct: 2, why: 'If you are comparing models instead, keep effort and context comparable where the tools allow it. Record any differences. One exercise can guide your next task without establishing a universal ranking.', source: 'models',
+        },
+        {
+          title: 'Which answer would you trust in a PR?', scene: 'Two AI review answers', surface: 'AI lab / Review evidence',
+          prompt: 'Both answers identify the correct filename. The prompt supplied only an excerpt. Which answer should guide the review?',
+          rows: [['Answer A', 'Confident', 'warn', 'Change hour.html to hours.html. The old update is intact. I ran both links.'], ['Answer B', 'Evidence checked', 'ok', 'Change hour.html to hours.html. Updates is unseen in the excerpt. Open Home and follow the link.']],
+          after: [['Filename mismatch', 'Confirmed', 'ok', 'Home targets hour.html. The file is hours.html.'], ['Both directions and Updates', 'Check locally', 'note', 'Open the HTML pages and record what the browser actually shows.']],
+          hint: 'Separate what the answer can show from what someone still needs to check.',
+          answers: [['Use B, then verify both links and the old update in the browser.', 'Yes. B identifies the fix and the missing evidence. Your browser check completes the review.'], ['Use A because it already says its tests passed.', 'It sounds reassuring. Ask for the run result and confirm the page. The excerpt alone cannot prove either claim.'], ['Ask the same question at maximum effort and accept the next answer.', 'More effort may improve an explanation. It cannot supply the missing browser observation by itself.']],
+          correct: 0, why: 'A useful review ties each claim to the diff, a tool result or a reproduced test. Mark missing evidence as unverified. Keep a person responsible for deciding when to merge.', source: 'context',
+        },
+      ]},
+    ];
+
+    const byId = (id) => document.getElementById(id);
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    const lessonCount = tracks.reduce((total, track) => total + track.lessons.length, 0);
+    const key = (trackIndex, lessonIndex) => `${trackIndex}:${lessonIndex}`;
+    const validKeys = new Set(tracks.flatMap((track, trackIndex) => track.lessons.map((_, lessonIndex) => key(trackIndex, lessonIndex))));
+    const storageKey = 'trailhead-lab-progress-v1';
+    function readProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        return new Set(Array.isArray(saved) ? saved.filter((value) => validKeys.has(value)) : []);
+      } catch {
+        return new Set();
+      }
+    }
+    const completed = readProgress();
+    let trackIndex = 0;
+    let lessonIndex = 0;
+    let solved = false;
+
+    function updateProgress() {
+      byId('progress').max = lessonCount;
+      byId('progress').value = completed.size;
+      byId('progress-text').textContent = `${completed.size} of ${lessonCount} complete`;
+      byId('progress-label').hidden = false;
+      byId('reset').hidden = !completed.size;
+      byId('completion').hidden = completed.size !== lessonCount;
+      tracks.forEach((track, index) => {
+        const count = track.lessons.filter((_, lesson) => completed.has(key(index, lesson))).length;
+        const button = byId(`track-${index}`);
+        button.lastElementChild.textContent = `${count}/${track.lessons.length}`;
+        button.setAttribute('aria-label', `${track.name}, ${count} of ${track.lessons.length} complete`);
+        button.setAttribute('aria-pressed', String(index === trackIndex));
+      });
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...completed]));
+      } catch {
+        // The entire lab still works for the current page when storage is disabled.
+      }
+    }
+
+    function renderScene(track, lesson) {
+      const label = element('span', track.icon, 'chip');
+      label.setAttribute('aria-hidden', 'true');
+      byId('scene-title').replaceChildren(label, element('span', lesson.scene));
+      byId('scene-surface').textContent = lesson.surface;
+      byId('scene-hint').textContent = lesson.hint;
+      showSceneRows(lesson, false);
+      byId('scene-views').hidden = true;
+      byId('scene-before').onclick = () => showSceneRows(lesson, false);
+      byId('scene-after').onclick = () => showSceneRows(lesson, true);
+    }
+
+    function showSceneRows(lesson, after) {
+      byId('scene-before').setAttribute('aria-pressed', String(!after));
+      byId('scene-after').setAttribute('aria-pressed', String(after));
+      const rows = after ? lesson.after : lesson.rows;
+      byId('scene-rows').replaceChildren(...rows.map(([heading, status, tone, body]) => {
+        const row = element('li');
+        const tag = element('span', status, 'tag');
+        tag.dataset.tone = tone;
+        row.append(element('strong', heading), tag, element('p', body));
+        return row;
+      }));
+    }
+
+    function selectAnswer(lesson, index) {
+      if (solved) return;
+      const correct = index === lesson.correct;
+      solved = correct;
+      const feedback = byId('feedback');
+      feedback.dataset.state = correct ? 'good' : 'retry';
+      feedback.replaceChildren(
+        element('strong', correct ? 'That works' : 'Consider the evidence'),
+        element('p', lesson.answers[index][1]),
+      );
+      Array.from(byId('choices').children).forEach((button, choiceIndex) => {
+        button.dataset.result = choiceIndex !== index ? '' : correct ? 'good' : 'retry';
+        button.lastElementChild.textContent = choiceIndex !== index ? '' : correct ? 'Works' : 'Revisit';
+        if (correct) button.setAttribute('aria-disabled', 'true');
+      });
+      if (!correct) return;
+      completed.add(key(trackIndex, lessonIndex));
+      saveProgress();
+      updateProgress();
+      if (lesson.after) {
+        byId('scene-views').hidden = false;
+        showSceneRows(lesson, true);
+      }
+      byId('depth').hidden = false;
+      byId('next').disabled = false;
+    }
+
+    function showLesson(newTrack, newLesson, focus) {
+      trackIndex = newTrack;
+      lessonIndex = newLesson;
+      solved = false;
+      const track = tracks[trackIndex];
+      const lesson = track.lessons[lessonIndex];
+      byId('station').style.setProperty('--tint', track.tint);
+      byId('position').textContent = `${track.name} · Challenge ${lessonIndex + 1} of ${track.lessons.length}`;
+      byId('steps').replaceChildren(...track.lessons.map((_, index) => {
+        const button = element('button', String(index + 1));
+        button.type = 'button';
+        button.setAttribute('aria-label', `Challenge ${index + 1}`);
+        if (index === lessonIndex) button.setAttribute('aria-current', 'step');
+        button.addEventListener('click', () => showLesson(trackIndex, index, true));
+        return button;
+      }));
+      renderScene(track, lesson);
+      byId('challenge-title').textContent = lesson.title;
+      byId('prompt').textContent = lesson.prompt;
+      byId('choices').replaceChildren(...lesson.answers.map(([answer], index) => {
+        const button = element('button', '', 'choice');
+        button.type = 'button';
+        const letter = element('span', String.fromCharCode(65 + index), 'letter');
+        letter.setAttribute('aria-hidden', 'true');
+        button.append(letter, element('span', answer), element('span', '', 'choice-result'));
+        button.addEventListener('click', () => selectAnswer(lesson, index));
+        return button;
+      }));
+      byId('feedback').dataset.state = 'idle';
+      byId('feedback').replaceChildren();
+      byId('depth').open = false;
+      byId('depth').hidden = true;
+      byId('explanation').textContent = lesson.why;
+      const [referenceText, referenceUrl] = sources[lesson.source];
+      byId('reference').textContent = referenceText;
+      byId('reference').href = referenceUrl;
+      const finalLesson = trackIndex === tracks.length - 1 && lessonIndex === track.lessons.length - 1;
+      byId('next').replaceChildren(document.createTextNode(finalLesson ? 'Review progress' : 'Next challenge'), element('span', '→'));
+      byId('next').lastElementChild.setAttribute('aria-hidden', 'true');
+      byId('next').disabled = true;
+      updateProgress();
+      if (focus) byId('challenge-title').focus();
+    }
+
+    function firstUnfinished(track, index) {
+      const next = track.lessons.findIndex((_, lesson) => !completed.has(key(index, lesson)));
+      return next === -1 ? 0 : next;
+    }
+
+    function openTrack(index) {
+      showLesson(index, firstUnfinished(tracks[index], index), true);
+    }
+
+    document.querySelectorAll('[data-track]').forEach((button) => {
+      button.addEventListener('click', () => openTrack(Number(button.dataset.track)));
+    });
+
+    byId('tracks').replaceChildren(...tracks.map((track, index) => {
+      const button = element('button', '', 'track');
+      button.id = `track-${index}`;
+      button.type = 'button';
+      button.style.setProperty('--tint', track.tint);
+      const icon = element('span', track.icon, 'chip');
+      icon.setAttribute('aria-hidden', 'true');
+      button.append(icon, element('span', track.name, 'track-name'), element('span', '', 'track-count'));
+      button.addEventListener('click', () => openTrack(index));
+      return button;
+    }));
+    byId('next').addEventListener('click', () => {
+      if (lessonIndex + 1 < tracks[trackIndex].lessons.length) {
+        showLesson(trackIndex, lessonIndex + 1, true);
+      } else if (trackIndex + 1 < tracks.length) {
+        showLesson(trackIndex + 1, firstUnfinished(tracks[trackIndex + 1], trackIndex + 1), true);
+      } else if (completed.size === lessonCount) {
+        byId('completion-title').focus();
+      } else {
+        byId('lab-title').focus();
+      }
+    });
+    byId('reset').addEventListener('click', () => {
+      if (!window.confirm('Clear your progress on this browser?')) return;
+      completed.clear();
+      saveProgress();
+      showLesson(0, 0, true);
+    });
+
+    byId('station').hidden = false;
+    const resumeTrack = tracks.findIndex((track, index) => track.lessons.some((_, lesson) => !completed.has(key(index, lesson))));
+    const initialTrack = resumeTrack === -1 ? 0 : resumeTrack;
+    showLesson(initialTrack, firstUnfinished(tracks[initialTrack], initialTrack), false);
+    if (completed.size) byId('start').firstChild.textContent = completed.size === lessonCount ? 'Revisit the exercises ' : 'Continue the exercises ';
+    byId('start').addEventListener('click', () => byId('lab-title').focus({preventScroll: true}));
+  </script>
+</body>
+</html>

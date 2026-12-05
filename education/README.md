@@ -1,7 +1,8 @@
 # Colleague GitHub Training Program
 
 > [!TIP]
-> Start with the [visual lessons](lessons/README.md) for short exercises in
+> Start with [Trailhead Lab and the visual lessons](lessons/README.md) for
+> short exercises in
 > [GitHub](lessons/github/README.md), [VS Code](lessons/vscode/README.md),
 > [GitHub Copilot](lessons/copilot/README.md) and [AI literacy](lessons/ai/README.md).
 > Use the numbered modules below for the full curriculum.
