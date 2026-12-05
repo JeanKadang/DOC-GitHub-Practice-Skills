@@ -1,5 +1,12 @@
 # Colleague GitHub Training Program
 
+> [!TIP]
+> Start with [Trailhead Lab and the visual lessons](lessons/README.md) for
+> short exercises in
+> [GitHub](lessons/github/README.md), [VS Code](lessons/vscode/README.md),
+> [GitHub Copilot](lessons/copilot/README.md) and [AI literacy](lessons/ai/README.md).
+> Use the numbered modules below for the full curriculum.
+
 This is training material **for people** — colleagues learning how to use
 GitHub and how this team specifically works. It's a different surface from
 `skills/*/SKILL.md`, which teaches an AI coding agent the same workflow.
@@ -25,11 +32,8 @@ Module 3.6, and the modules built from it so far, Modules 4.1, 4.9, 4.10, 4.12 a
 `facilitator-guide.md` and `pilot-kit.md` sit outside the numbered sequence — lookup
 references, not steps to work through in order.
 
-**Tools:** for now, all Git activity in this program is done in **VS Code or on
-the command line**. Every lesson and exercise assumes one of those two. GitHub
-Desktop and other Git clients are deliberately not covered (maintainer decision,
-issue #178), so if you use one, switch to VS Code or the command line while
-you work through the program.
+**Tools:** use the GitHub web interface for issues and pull requests. The
+program uses **VS Code or the command line** for local Git work (issue #178).
 
 ## Where do I start?
 

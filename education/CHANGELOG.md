@@ -13,6 +13,15 @@ following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Trailhead Lab (#372), a standalone interactive exercise for the noticeboard
+  case. Twelve decisions show immediate feedback and four before-and-after
+  examples. The lab tracks progress in the learner's browser and links to the
+  longer lessons and official documentation.
+- Visual lessons (#372) in four topic folders. The GitHub route points to
+  existing modules and introduces a test-to-release case. A fictional trail
+  noticeboard gives new learners a short VS Code and Copilot route to a
+  reviewable PR. The AI literacy route covers context, model choice, Thinking
+  effort and a scored comparison with and without AI access.
 - Module 2.10, "When a push is blocked" (#339): an intermediate module, ~25 min, with
   a paper exercise of four invented refusal messages (a detected secret, a required
   pull request, a file over the size limit, and a check set above the repository),
