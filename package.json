@@ -32,8 +32,8 @@
   "devDependencies": {
     "jsdom": "31.0.1",
     "markdownlint-cli2": "^0.24.2",
-    "mermaid": "12.3.0",
-    "playwright-core": "1.65.1",
+    "mermaid": "12.4.1",
+    "playwright-core": "1.65.2",
     "yaml": "^2.9.1"
   },
   "overrides": {
