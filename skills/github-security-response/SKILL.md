@@ -112,7 +112,7 @@ branch of the public repo — a branch name like `fix/auth-bypass` plus a public
 run is disclosure by inference.
 
 ```bash
-gh api repos/{owner}/{repo}/security-advisories --jq '.[] | "\(.ghsa_id)\t\(.state)\t\(.summary)"'
+gh api --paginate repos/{owner}/{repo}/security-advisories --jq '.[] | "\(.ghsa_id)\t\(.state)\t\(.summary)"'
 ```
 
 Publish the advisory when the fix ships, with the affected version range and the
@@ -122,18 +122,18 @@ the reporter unless they asked otherwise.
 ## Triaging Dependabot and code-scanning alerts
 
 ```bash
-gh api repos/{owner}/{repo}/dependabot/alerts --jq \
+gh api --paginate repos/{owner}/{repo}/dependabot/alerts --jq \
   '.[] | select(.state=="open") | "\(.security_advisory.severity)\t\(.dependency.package.name)\t\(.security_advisory.summary)"'
-gh api repos/{owner}/{repo}/code-scanning/alerts --jq \
+gh api --paginate repos/{owner}/{repo}/code-scanning/alerts --jq \
   '.[] | select(.state=="open") | "\(.rule.security_severity_level)\t\(.rule.id)\t\(.most_recent_instance.location.path)"'
 ```
 
 PowerShell:
 
 ```powershell
-gh api repos/{owner}/{repo}/dependabot/alerts --jq `
+gh api --paginate repos/{owner}/{repo}/dependabot/alerts --jq `
   '.[] | select(.state=="open") | "\(.security_advisory.severity)\t\(.dependency.package.name)\t\(.security_advisory.summary)"'
-gh api repos/{owner}/{repo}/code-scanning/alerts --jq `
+gh api --paginate repos/{owner}/{repo}/code-scanning/alerts --jq `
   '.[] | select(.state=="open") | "\(.rule.security_severity_level)\t\(.rule.id)\t\(.most_recent_instance.location.path)"'
 ```
 

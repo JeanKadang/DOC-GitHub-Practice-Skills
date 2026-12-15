@@ -1,8 +1,10 @@
 # Full Repository Quality Review — v2
 
-Please perform a full repository quality review of this GitHub repo:
+Please perform a full repository quality review of this GitHub repository:
 
-<INSERT_REPOSITORY_URL_HERE>
+Target repository: `<INSERT_REPOSITORY_URL_HERE>` (or the checked-out repository when invoked as a skill)
+
+**Repository conventions win over this skill's defaults** — labels, branch names, commit style, milestones, assignment, and closing-keyword spelling follow what the repository documents or already does (see `github-issue-first`, "Read the repository's conventions first"). These hold in every repository: no merge, release, or destructive step without the maintainer's approval; no issue closed as completed without recorded evidence for each criterion; the after-merge issue audit; and no secret, confidential content, or security-sensitive finding in public text, which takes the private path in `github-security-response`.
 
 Your goal: a high-quality, prioritized, dependency-aware project roadmap — not the maximum number of issues. Raise the repo's quality, maintainability, reliability, security, accessibility, developer experience, and long-term value.
 
@@ -12,8 +14,8 @@ Your goal: a high-quality, prioritized, dependency-aware project roadmap — not
 2. **Evidence over speculation.** Every recommendation cites the files, workflows, runs, or issues that support it. Mark speculative items as such.
 3. **Verify before filing.** If a suspected bug can be confirmed with a safe read-only check — calling the real API the code targets, running the test suite, reproducing a parse — do it and record the result. A confirmed defect with reproduction beats ten "possibly wrong" guesses. Label findings CONFIRMED (verified live) or PLAUSIBLE (code-read only), and set Confidence accordingly.
 4. **Reuse existing schemes.** Inspect labels, milestones (`state=all`, including closed), issue types, and Projects before creating anything. Never introduce a second scheme beside an existing one (e.g. don't add `vX.Y.Z` milestones next to thematic ones) — consistency inside the repo beats your preferred convention. Missing pieces go in the final summary as recommendations, not silent inventions.
-5. **Confirmation gate.** Produce an issue-creation plan before creating issues. Up to 10 clearly justified issues: proceed after showing the plan. More than 10: group by milestone and priority and wait for maintainer confirmation.
-6. **Assign every issue** you create (to yourself or per the repo's convention). Unassigned findings get lost.
+5. **Confirmation gate.** Produce an issue-creation plan and wait for maintainer confirmation before filing issues (`github-issue-first` requires one confirmation per repo per session, and an approved plan covers the batch). For more than 10 issues, group the plan by milestone and priority first so the maintainer can trim or sequence it before approving.
+6. **Follow the repository's assignment convention.** In a repository that assigns its issues, assign every issue you create (to yourself or the relevant owner) so findings do not get lost; leave issues unassigned when the repository's practice uses a triage rotation.
 
 ## Phase 1 — Understand the repository
 
@@ -58,7 +60,7 @@ after. Do not recommend a layout the repository's size does not warrant.
 | `CHANGELOG.md` | What changed and why, per release | Anything versioned or released |
 | `.github/ISSUE_TEMPLATE/*.yml` | Issue forms with enforced required fields | Any repo taking reports from others |
 | `.github/ISSUE_TEMPLATE/config.yml` | `blank_issues_enabled: false` + contact links | With the above |
-| `.github/PULL_REQUEST_TEMPLATE.md` | What changed, how verified, `Closes #N` | Always — cheapest consistency win |
+| `.github/pull_request_template.md` | What changed, how verified, `Refs #N` (switch to `Closes #N` only after criteria pass) | Always — cheapest consistency win |
 | `.github/release.yml` | Maps PR labels to release-note sections | Anything that cuts releases |
 | `.github/dependabot.yml` | Dependency + action update PRs | Any repo with dependencies or Actions |
 | `CODEOWNERS` | Automatic review routing by path | Two or more maintainers |
@@ -69,7 +71,7 @@ after. Do not recommend a layout the repository's size does not warrant.
 | Ruleset on the default branch | Required checks, no force-push | Public repos, or private on Pro/Team — see below; review requirement only with 2+ maintainers |
 | `delete_branch_on_merge` | Branch cleanup | Always |
 
-Two rules when reporting these:
+Three rules when reporting these:
 
 1. **A boilerplate file is worse than a missing one** — an unedited SECURITY.md
    with a fictitious version table tells a reporter nobody reads it. Flag

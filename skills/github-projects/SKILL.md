@@ -164,6 +164,8 @@ gh project item-edit --id "$itemId" --project-id "$projectId" `
 
 `--text` / `--number` / `--date` set the other field types; `--clear` removes a
 value. There is no name-based shortcut — every one of these is an ID lookup.
+`-L 200` on `gh project item-list` stops at 200 items; raise `-L` (or paginate
+with GraphQL) on larger boards so you do not miss items silently.
 
 **Don't create draft items** (`gh project item-create`) for real work. A draft
 lives only on the board: no labels, no assignee, no URL, invisible to `gh issue
@@ -173,7 +175,8 @@ list`, and it silently violates issue-first. File a real issue and add it.
 
 - **Every item is a real issue or PR.** Audit for drafts periodically and convert
   or delete them.
-- **Every item has an assignee** — on the *issue*, not just a board column.
+- **Every item has an owner** — on the *issue*, not just a board column, unless
+  the repository's convention leaves issues unassigned for a triage rotation.
   Unassigned means unowned, board or not.
 - **Board fields mirror issue metadata.** When you change an issue's priority
   label, change the board's Priority field in the same breath; when they disagree,
@@ -214,7 +217,7 @@ A board without these is just a nicer-looking backlog:
 - **CONTRIBUTING.md** stating the branch/commit/PR conventions (see `github-hygiene`).
 - **Native blocked-by/blocks relations** plus `Depends on: #N` body lines, so
   pick-up order is visible from the board.
-- **Assign at triage**, always.
+- **Assign at triage**, following the repository's assignment convention.
 
 ## Common mistakes
 

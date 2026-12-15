@@ -1,6 +1,6 @@
 ---
 name: github-hygiene
-description: Use when opening or updating your own pull request in a repository you maintain, merging PRs, closing issues, reconciling acceptance criteria, decomposing large work into sub-issues, auditing an issue after a merge, or cleaning up branches at the end of a session — before running gh pr create, gh pr merge, gh issue close, or any merge step. Reviewing a pull request someone else wrote is github-pr-review.
+description: Use when opening or updating your own pull request (draft, stacked, or ready) in a repository you maintain, responding to review threads on your PR, diagnosing a failing CI check on your PR, handling Dependabot PRs, merging PRs (including batches or merge queues), reverting a merged PR, closing issues, reconciling acceptance criteria, decomposing large work into sub-issues, auditing an issue after a merge, or cleaning up branches — before running gh pr create, gh pr merge, gh issue close, or any merge step. Reviewing a pull request someone else wrote is github-pr-review.
 ---
 
 # GitHub Hygiene
@@ -108,7 +108,8 @@ gh issue list --state closed --limit 1000 --json number,title,body,stateReason `
 - `main` throughout this skill means the repo's default branch. Look it up with `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` and substitute it where it differs.
 - Prefer `gh issue develop <N> --name <branch> --base main --checkout` to start work: it creates the branch and links it to the issue. Start the PR body with `Refs #N`; replace it with `Closes #N` only after the acceptance gate passes. When falling back to `git checkout -b`, add the same `Refs #N` link manually. In a repository whose own convention puts `Closes #N` (or another closing keyword) in the pull request from the start, keep that convention rather than imposing `Refs #N`; the merge then closes the issue, so every in-scope criterion needs recorded evidence before the merge, and the after-merge audit in "Acceptance criteria are closure gates" still applies.
 - Commit style: the repository's own; with none, conventional (`fix:`, `feat:`, `ci:`, `test:`, `release:`), subject ≤ 50 chars, body says why. PR body states what changed and how it was verified.
-- Wait for CI green on **every** matrix leg (e.g. windows + ubuntu) before merge — `gh pr checks <N> --watch`. Never merge on a red or pending check, and never bypass required checks with an admin merge.
+- Wait for CI green on **every required** check and matrix leg (e.g. windows + ubuntu) before merge — `gh pr checks <N> --watch` (or `gh pr checks <N> --required` to isolate required legs). Never merge on a red or pending required check, and never bypass required checks with an admin merge. If an advisory/optional check fails (`continue-on-error`), read its log (`gh run view <id> --log-failed`) and report it to the maintainer rather than ignoring it silently.
+- Issues and pull requests share one `#N` number sequence on GitHub. Before running `gh issue edit`, `gh issue close`, or `gh pr merge` from a bare number, confirm you have the right kind (`gh issue view <N>` vs. `gh pr view <N>`).
 - **Merging needs the maintainer's explicit approval — ask once per batch** ("merge these N when green?"). The maintainer sometimes merges from the GitHub UI mid-session: before acting on a PR, `git pull` and re-check `gh pr view <N>` state rather than assuming.
 - **A closing keyword needs acceptance approval too.** Do not merge a PR carrying
   `Closes #N` until the closure-gate procedure above passes for issue #N. If it
@@ -118,7 +119,8 @@ gh issue list --state closed --limit 1000 --json number,title,body,stateReason `
   to the PR text, so do not rewrite `Closes` to `Refs` yourself and merge; let
   the maintainer choose.
 - **Auto-merge is the maintainer's switch, not the agent's.** GitHub's auto-merge merges a pull request the moment its required checks pass, so enabling it is the merge approval. Turn it on only when the maintainer has said to, only on a pull request whose acceptance criteria already have recorded evidence, and never on one carrying `Closes #N` unless every in-scope criterion is met: an auto-merged `Closes` closes the issue with no chance to run the closure gate first. Otherwise leave it off, merge by hand after approval, and audit the issue afterwards. Check whether the repo allows it with `gh api repos/{owner}/{repo} --jq .allow_auto_merge`; enabling it on a pull request is `gh pr merge <N> --auto` with the repo's merge flag.
-- Merge with the repo's configured method. Check `gh repo view --json mergeCommitAllowed,squashMergeAllowed,rebaseMergeAllowed`, use the matching flag (`gh pr merge <N> --merge`, `--squash`, or `--rebase`), and when several are allowed follow the repo's existing history. If `gh repo view --json deleteBranchOnMerge` reports false, delete the merged remote branch yourself.
+- **Draft PRs** (`gh pr create --draft`) signal work-in-progress or early approach checks without paging CODEOWNERS or implying merge readiness. Mark ready with `gh pr ready <N>` once criteria and verification are in place.
+- Merge with the repo's configured method. Check `gh repo view --json mergeCommitAllowed,squashMergeAllowed,rebaseMergeAllowed`, use the matching flag (`gh pr merge <N> --merge`, `--squash`, or `--rebase`), and when several are allowed follow the repo's existing history. When squash-merging, inspect the squashed commit message (`--body` / `--subject`) so stray `Closes #N` lines from individual commits do not close an issue before its closure gate passes. If `gh repo view --json deleteBranchOnMerge` reports false, delete the merged remote branch yourself.
 
 ### Scope check before push and pull request
 
@@ -169,71 +171,27 @@ gh run view <run-id> --log-failed          # only the failing steps
 - **Flake** (network blip, runner timeout, race): `gh run rerun <run-id> --failed`. If the same job flakes twice, that is a real defect in the test suite — file it (`github-issue-first`) rather than re-running a third time.
 - **Infrastructure/config break** (missing secret, expired token, action removed): file it as its own issue; it will hit every future PR, not just this one.
 
-### Merging a batch under strict status checks
+### Review threads, stacked PRs, linear-history updates, and reverting merges
 
-When the default branch requires branches to be up to date before merging, each
-merge puts every other open pull request behind. Check before merging a batch:
+Read [pr-reviews-and-recovery.md](pr-reviews-and-recovery.md) before:
 
-```bash
-gh api repos/{owner}/{repo}/rules/branches/main --jq '.[] | select(.type=="required_status_checks") | .parameters.strict_required_status_checks_policy'
-gh api graphql -f query='query($o:String!,$r:String!){repository(owner:$o,name:$r){mergeQueue(branch:"main"){url}}}' -f o=<owner> -f r=<repo>
-```
+- responding to review feedback or inline review threads on your own pull
+  request (reading `reviewThreads`, replying in-thread, resolving via GraphQL
+  `resolveReviewThread`, and verifying AI/Copilot review comments);
+- opening or updating stacked/dependent pull requests (especially retargeting
+  after a parent PR squash-merges);
+- rebasing a single-author PR branch under `required_linear_history` (using
+  `--force-with-lease`); or
+- reverting a merged pull request (`git revert -m 1` for merge commits vs.
+  single-parent revert for squash, and reopening any auto-closed issue).
 
-`true` from the first means strict checks; a non-null `mergeQueue` from the
-second means the branch has a merge queue. A legacy branch protection rule can
-set the same requirement (`gh api repos/{owner}/{repo}/branches/main/protection`).
+### Batch merges and Dependabot pull requests
 
-- **With a merge queue, use it.** GitHub's docs say it "provides the same
-  benefits" as the up-to-date requirement "but does not require a pull request
-  author to update their pull request branch". GitHub's merge-queue pages, read
-  2026-11-12, do not state which plans or account types offer it, so detect it
-  per repository as above rather than assuming.
-- **Without one, merge serially**, one pull request at a time: `gh pr update-branch <N>`
-  (or `@dependabot rebase` for a Dependabot pull request, below), then
-  `gh pr checks <N> --watch`, then merge, then re-read the next one's state
-  before touching it. Do not update every pull request at once: each merge makes
-  the others stale again and the CI runs are wasted.
-- **Order the batch**: independent and small changes first, a change other pull
-  requests depend on before them, and Dependabot pull requests after the human
-  ones that touch the same files. A pull request that conflicts after an update
-  is resolved on its own branch by merging the fresh base, never by rebasing a
-  shared branch.
-- One maintainer approval per batch still covers the whole loop. Each merge is
-  still followed by the issue audit in "Acceptance criteria are closure gates".
-
-### Dependabot pull requests
-
-Dependabot pull requests are maintained by Dependabot, not by you.
-
-- **Refresh with comment commands, not pushes**: `@dependabot rebase` to bring
-  it up to date, `@dependabot recreate` to rebuild it and overwrite any edits,
-  `@dependabot ignore this dependency` (or `this major version`, `this minor version`,
-  `this patch version`) to close it and stop that update.
-- **A push stops Dependabot.** By GitHub's docs, Dependabot "will stop rebasing a
-  pull request once extra commits have been pushed to it". If a bump needs a code
-  change (a test that pins the dependency's version, say), either make it in a
-  separate pull request first, or push it and accept that you now keep the
-  branch up to date yourself with `gh pr update-branch`. A commit message
-  containing `[dependabot skip]` lets Dependabot force-push over your commit
-  instead.
-- **Overlap**: a grouped update and a single update can bump the same package.
-  Merge the grouped one first, then `@dependabot rebase` the single one: when the
-  base already has the version, Dependabot closes it as up to date (observed
-  behaviour; GitHub's docs do not describe grouped-versus-single overlap).
-- **Secrets**: a workflow triggered by a Dependabot pull request gets only
-  Dependabot secrets, not Actions secrets, and a read-only `GITHUB_TOKEN` by
-  default. A check that fails only on Dependabot pull requests for a missing
-  secret is a configuration problem: add the secret under Dependabot secrets,
-  not a retry.
-- **No issue for a routine bump.** A green dependency update needs no issue and
-  no `Refs #N`: the pull request is its own record, and it merges with the batch
-  approval like any other. File an issue when the bump needs human work (a
-  breaking change, a failing check that needs code) and link the pull request
-  to it. A vulnerability alert goes through `github-security-response`.
-
-GitHub's Dependabot behaviour above is from GitHub's docs on managing Dependabot
-pull requests, its comment commands, and automating Dependabot with GitHub
-Actions, checked 2026-11-12.
+Read [batch-merge-and-dependabot.md](batch-merge-and-dependabot.md) before
+merging a batch of open pull requests under strict up-to-date status checks or
+a merge queue, or when handling Dependabot pull requests (`@dependabot rebase`,
+overlapping grouped/single bumps, Dependabot-only secrets, and no issue for a
+routine green bump).
 
 ## Solo vs multi-contributor tracking
 
@@ -244,64 +202,12 @@ Actions, checked 2026-11-12.
   - CODEOWNERS for review routing; CONTRIBUTING.md pointing at the conventions in this skill.
   - Assign every issue at triage, unless the repository's practice is otherwise — unassigned means unowned.
 
-## Sub-issues for any large-scope issue, solo repo included
+## Sub-issues for large-scope work
 
-Use native GitHub sub-issues whenever a single issue's work will span
-multiple PRs or sessions — not only when contributors need to pick up
-children independently. In a solo repo, the reason isn't parallelization,
-it's **resumability and blast-radius control**: if a session ends mid-work,
-the next one reads the parent issue's sub-issue list and knows exactly
-which units are done, in-flight, or untouched, instead of re-deriving state
-from chat history or a half-finished diff. If a bad batch ships, it's
-isolated to one sub-issue and one PR, not tangled into a giant one-shot
-change.
-
-Trigger: a mechanical or repetitive task decomposes naturally into batches
-(one per chapter, module, service, file group, etc.) and doing it all in one
-PR would be unreviewable or too risky to revert as a unit.
-
-**Mechanics:**
-
-```bash
-# 1. File one issue per batch (same title/label/assignee conventions as
-#    github-issue-first), then link each as a native sub-issue of the parent:
-id=$(gh api repos/{owner}/{repo}/issues/<child-number> --jq .id)
-gh api -X POST repos/{owner}/{repo}/issues/<parent-number>/sub_issues -F sub_issue_id="$id"
-
-# 2. Verify the link:
-gh api repos/{owner}/{repo}/issues/<parent-number>/sub_issues --jq '.[].number'
-```
-
-**Gotcha:** the endpoint wants the child's internal `id` (a large opaque
-number), not its `number` (the small one everyone reads/types) — fetch it
-first. And it must be sent as a *typed* field with `-F` (capital), not `-f`
-(lowercase, which sends it as a string and gets rejected with `Invalid
-property /sub_issue_id: "..." is not of type integer`).
-
-Keep a **checklist in the parent issue's body** alongside the native links —
-`- [x] #84 -- batch name (16 files) -- done, PR #90` — since the native
-sub-issue UI shows open/closed state but not which PR closed it; the
-checklist is what a human skimming the issue actually reads. Update it each
-time a batch merges. Edit it through a newline-preserving body file, not an
-inline `--body "..."` string (same hazard as the closure-evidence step above):
-
-```bash
-gh issue view <parent> --json body --jq .body > parent-body.md
-# edit parent-body.md: tick the finished child, add the PR number
-gh issue edit <parent> --body-file parent-body.md
-```
-
-PowerShell:
-
-```powershell
-gh issue view <parent> --json body --jq .body | Set-Content -Encoding utf8 parent-body.md
-# edit parent-body.md: tick the finished child, add the PR number
-gh issue edit <parent> --body-file parent-body.md
-```
-
-Close each child issue individually as its PR merges (`Closes #<child>` in
-the PR body does this automatically); leave the parent open until every
-child is closed.
+Read [sub-issues.md](sub-issues.md) when decomposing a large multi-PR issue
+into native GitHub sub-issues — it covers the internal `id` + `-F` integer
+gotcha, maintaining a parent checklist via `--body-file`, and closing children
+individually while leaving the parent open until every child is done.
 
 ## Structure drift: suggest a restructure early
 
@@ -329,7 +235,7 @@ pull requests and consumers' paths to keep working.
 
 ## Cleanup checklist (end of session / after release)
 
-- `git checkout main && git pull && git fetch --prune` — local branch listings lie until pruned; verify remote state with `gh api repos/{owner}/{repo}/branches` before reporting leftover branches.
+- `git checkout main && git pull && git fetch --prune` — local branch listings lie until pruned; verify remote state with `gh api --paginate repos/{owner}/{repo}/branches` before reporting leftover branches.
 - Delete merged local branches: `git branch --merged main | grep -v main | xargs -r git branch -d`.
 - Working tree clean, everything pushed, no open PRs left unmentioned.
 - Run the closed-with-unchecked-boxes audit query (above, under "Acceptance
@@ -342,16 +248,17 @@ pull requests and consumers' paths to keep working.
 
 | Mistake | Fix |
 |---|---|
-| Trusting `git branch -r` for remote state | `git fetch --prune` first, or query the API |
+| Trusting `git branch -r` for remote state | `git fetch --prune` first, or query the API with `--paginate` |
 | Merging own PR without asking | Ask once per batch; check whether the maintainer already merged it |
 | Treating merged PR or green CI as proof every criterion passed | Evaluate each criterion, record evidence, and keep the issue open until all in-scope criteria pass |
 | Checking a removed or deferred criterion as delivered | Record the scope decision; link follow-up work; never falsify completion |
-| Letting `Closes #N` auto-close an unevaluated issue | Use `Refs #N` until the acceptance gate passes (where the repository uses `Closes` from the start, hold the merge instead); reopen immediately if it closes early |
+| Letting `Closes #N` (in PR body or squash commit text) auto-close an unevaluated issue | Use `Refs #N` and inspect squash messages until the acceptance gate passes; reopen immediately if it closes early |
 | Committing on main before branching | Branch first; if it happens: branch from the commit, then `git reset --hard origin/main` on main |
-| `gh api -f sub_issue_id=<id>` rejected with "not of type integer" | Use `-F` (capital), not `-f` — sub_issue_id must be sent as a typed integer, not a string |
-| Linking a sub-issue by its `number` instead of its `id` | The sub-issues endpoint wants the internal `id` — `gh api repos/{owner}/{repo}/issues/<number> --jq .id` first |
+| Replying to inline review comments with `gh pr comment`, or guessing `gh pr review --resolve` | Reply via `POST .../pulls/<N>/comments/<id>/replies` and resolve via GraphQL `resolveReviewThread` (`pr-reviews-and-recovery.md`) |
+| Reverting a merge commit without `-m 1`, or forgetting to reopen its closed issue | Use `git revert -m 1` for merge commits and reopen any issue the reverted PR closed (`pr-reviews-and-recovery.md`) |
+| `gh api -f sub_issue_id=<id>` rejected with "not of type integer" | Use `-F` (capital) with the child's internal `id` (`sub-issues.md`) |
 | Adding another feature to an overgrown single file or flat root | Raise a restructure issue first and sequence it before the feature work; see "Structure drift" |
 | Pushing after `git add -A` or `git add .` without reading the file list | Run the scope check before every push and `gh pr create`; stage files by name |
-| Updating every open PR at once under strict up-to-date checks | Merge serially: update, watch checks, merge, then the next |
-| `gh pr update-branch` or a push to refresh a Dependabot PR | `@dependabot rebase`; a push stops Dependabot maintaining it |
+| Updating every open PR at once under strict up-to-date checks | Merge serially: update, watch checks, merge, then the next (`batch-merge-and-dependabot.md`) |
+| `gh pr update-branch` or a push to refresh a Dependabot PR | `@dependabot rebase`; a push stops Dependabot maintaining it (`batch-merge-and-dependabot.md`) |
 | Re-running a red CI job without reading the log | `gh run view <id> --log-failed` first; rerun only a diagnosed flake |

@@ -188,3 +188,78 @@ test('github-releases says to keep dependency code away from a write token (#128
   assert.match(body, /publish from a separate job that needs it and alone has write permission/);
   assert.match(body, /tagged commit is on the default branch and that the changelog section exists/);
 });
+
+// Cross-skill precedence and hygiene guards (#352, #377).
+test('every canonical skill and review-prompt.md carries the ADR 0017 precedence rule (#377)', async () => {
+  const inventory = JSON.parse(
+    await readFile(join(repoRoot, 'contracts', 'skill-inventory.json'), 'utf8'),
+  );
+  const precedence =
+    "**Repository conventions win over this skill's defaults** — labels, branch names, commit style, milestones, assignment, and closing-keyword spelling follow what the repository documents or already does";
+  for (const entry of inventory.skills) {
+    const body = await skill(entry.name);
+    assert.ok(body.includes(precedence), `${entry.name}/SKILL.md is missing the ADR 0017 precedence rule`);
+  }
+  const prompt = await readFile(join(repoRoot, 'skills', 'github-repo-review', 'review-prompt.md'), 'utf8');
+  assert.ok(prompt.includes(precedence), 'skills/github-repo-review/review-prompt.md is missing the ADR 0017 precedence rule');
+});
+
+test('all agents/openai.yaml sidecars use LF line endings (#377)', async () => {
+  const inventory = JSON.parse(
+    await readFile(join(repoRoot, 'contracts', 'skill-inventory.json'), 'utf8'),
+  );
+  const crlf = [];
+  for (const entry of inventory.skills) {
+    const raw = await readFile(join(repoRoot, 'skills', entry.name, 'agents', 'openai.yaml'), 'utf8');
+    if (raw.includes('\r')) crlf.push(entry.name);
+  }
+  assert.deepEqual(crlf, [], `openai.yaml files with CRLF line endings: ${crlf.join(', ')}`);
+});
+
+test('review-prompt.md PR template row aligns with Refs #N and decisions-and-discussions has no dangling see-below (#377)', async () => {
+  const prompt = await readFile(join(repoRoot, 'skills', 'github-repo-review', 'review-prompt.md'), 'utf8');
+  const prRow = prompt.split(/\r?\n/).find((line) => /pull_request_template\.md/i.test(line));
+  assert.ok(prRow, 'review-prompt.md must have a pull_request_template.md row');
+  assert.match(prRow, /Refs #N/);
+  assert.doesNotMatch(prompt, /Two rules when reporting these:/);
+  const decisions = await readFile(
+    join(repoRoot, 'skills', 'github-issue-first', 'decisions-and-discussions.md'),
+    'utf8',
+  );
+  assert.doesNotMatch(decisions, /\(see below\)/i);
+});
+
+// Companion-file splits and PR review-thread/recovery gates (#378).
+test('github-hygiene and github-for-ado-users stay compact and link their companion files (#378)', async () => {
+  const hygiene = await skill('github-hygiene');
+  assert.ok(hygiene.split(/\r?\n/).length < 350, 'github-hygiene/SKILL.md should stay under 350 lines');
+  for (const file of ['pr-reviews-and-recovery.md', 'batch-merge-and-dependabot.md', 'sub-issues.md']) {
+    assert.ok(hygiene.includes(`(${file})`), `github-hygiene/SKILL.md must link ${file}`);
+  }
+  const ado = await skill('github-for-ado-users');
+  assert.ok(ado.split(/\r?\n/).length < 300, 'github-for-ado-users/SKILL.md should stay under 300 lines');
+  for (const file of ['jira.md', 'migration-planning.md']) {
+    assert.ok(ado.includes(`(${file})`), `github-for-ado-users/SKILL.md must link ${file}`);
+  }
+});
+
+test('inline review threads, AI review verification, linear-history updates, and safe reverts are documented (#378)', async () => {
+  const recovery = await readFile(
+    join(repoRoot, 'skills', 'github-hygiene', 'pr-reviews-and-recovery.md'),
+    'utf8',
+  );
+  assert.match(recovery, /resolveReviewThread/);
+  assert.match(recovery, /comments\/<comment-id>\/replies/);
+  assert.match(recovery, /--force-with-lease/);
+  assert.match(recovery, /git revert -m 1/);
+  assert.match(recovery, /Copilot/i);
+
+  for (const name of ['github-pr-review', 'github-contributing']) {
+    const body = await skill(name);
+    assert.match(body, /pulls\/<N>\/comments/, `${name} must show reading inline review comments`);
+    assert.match(body, /comments\/<comment-id>\/replies/, `${name} must show replying in-thread`);
+    assert.match(body, /Copilot/i, `${name} must cover verifying AI/Copilot review comments`);
+  }
+});
+
+
