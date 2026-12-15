@@ -97,9 +97,24 @@ You have no merge authority and usually no repo secrets. Concretely:
 
 ## Responding to review on your own PR
 
-The short version: verify each point technically before implementing it, push back with evidence when
-a suggestion is wrong, and never make a change you can't explain. Reply to each
-thread and resolve it only once the change is pushed.
+The short version: verify each point technically before implementing it (including
+automated or Copilot review comments — treat them as hypotheses, not orders),
+push back with evidence when a suggestion is wrong, and never make a change you
+can't explain.
+
+`gh pr view` omits inline review comments, so read them explicitly and reply in
+the same thread rather than posting disconnected top-level comments:
+
+```bash
+gh api --paginate repos/<owner>/<repo>/pulls/<N>/comments \
+  --jq '.[] | {id, path, line, user: .user.login, body}'
+gh api -X POST repos/<owner>/<repo>/pulls/<N>/comments/<comment-id>/replies \
+  -f body="Fixed in <commit-sha>: <one-line summary>."
+```
+
+Resolve a thread only once the change is pushed (via the web UI or GraphQL
+`resolveReviewThread` — see `github-hygiene`'s `pr-reviews-and-recovery.md` —
+unless the upstream's convention leaves resolution to the reviewer).
 
 Push additional commits to the same branch rather than force-pushing over review
 history, unless the maintainer's conventions ask for a clean/squashed history
@@ -114,4 +129,6 @@ before merge — check their `CONTRIBUTING.md` or ask.
 | Asking a maintainer to "fix" a fork PR's failing secret-dependent job | Fork PRs get no secrets and a read-only token by design — expected, not a bug |
 | Imposing this repo's `Refs #N`/`Closes #N` convention on the target repo | Follow the target repo's own `CONTRIBUTING.md` and observed PR conventions |
 | Force-pushing over a maintainer's review comments or their pushed commits | Push additional commits; `git pull` first if they pushed to your branch |
+| Replying to inline review comments with top-level `gh pr comment` | Reply in-thread via `POST repos/<owner>/<repo>/pulls/<N>/comments/<comment-id>/replies` |
+| Blindly applying Copilot/bot review suggestions | Verify every automated claim against the code and tests first |
 | Asking for maintainer access to self-merge | Let the maintainer merge — review authority isn't yours to grant yourself |

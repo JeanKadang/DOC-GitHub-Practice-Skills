@@ -229,3 +229,37 @@ test('review-prompt.md PR template row aligns with Refs #N and decisions-and-dis
   assert.doesNotMatch(decisions, /\(see below\)/i);
 });
 
+// Companion-file splits and PR review-thread/recovery gates (#378).
+test('github-hygiene and github-for-ado-users stay compact and link their companion files (#378)', async () => {
+  const hygiene = await skill('github-hygiene');
+  assert.ok(hygiene.split(/\r?\n/).length < 350, 'github-hygiene/SKILL.md should stay under 350 lines');
+  for (const file of ['pr-reviews-and-recovery.md', 'batch-merge-and-dependabot.md', 'sub-issues.md']) {
+    assert.ok(hygiene.includes(`(${file})`), `github-hygiene/SKILL.md must link ${file}`);
+  }
+  const ado = await skill('github-for-ado-users');
+  assert.ok(ado.split(/\r?\n/).length < 300, 'github-for-ado-users/SKILL.md should stay under 300 lines');
+  for (const file of ['jira.md', 'migration-planning.md']) {
+    assert.ok(ado.includes(`(${file})`), `github-for-ado-users/SKILL.md must link ${file}`);
+  }
+});
+
+test('inline review threads, AI review verification, linear-history updates, and safe reverts are documented (#378)', async () => {
+  const recovery = await readFile(
+    join(repoRoot, 'skills', 'github-hygiene', 'pr-reviews-and-recovery.md'),
+    'utf8',
+  );
+  assert.match(recovery, /resolveReviewThread/);
+  assert.match(recovery, /comments\/<comment-id>\/replies/);
+  assert.match(recovery, /--force-with-lease/);
+  assert.match(recovery, /git revert -m 1/);
+  assert.match(recovery, /Copilot/i);
+
+  for (const name of ['github-pr-review', 'github-contributing']) {
+    const body = await skill(name);
+    assert.match(body, /pulls\/<N>\/comments/, `${name} must show reading inline review comments`);
+    assert.match(body, /comments\/<comment-id>\/replies/, `${name} must show replying in-thread`);
+    assert.match(body, /Copilot/i, `${name} must cover verifying AI/Copilot review comments`);
+  }
+});
+
+

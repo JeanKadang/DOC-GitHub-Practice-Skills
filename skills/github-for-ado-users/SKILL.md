@@ -195,164 +195,18 @@ that is hard to undo.
 ## Coming from Jira
 
 Jira is not Azure DevOps, so the table above is the wrong starting point for a
-Jira user. Atlassian's current documentation says *work item* where this
-section says Jira issue, and *space* where it says Jira project; people still
-use both words, so accept either. The mapping below was checked against the
-vendor pages listed at the end on 2026-10-10. Re-check a claim before relying on
-it for a decision that is hard to undo; both vendors change these features.
-
-| Jira | GitHub | Where it differs |
-|---|---|---|
-| Space key plus number (`PROJ-123`) | Issue number (`#123`), unique per repository | There is no project prefix. Across repositories write `owner/repo#123`. |
-| Epic, Story, Task, Bug | **Issue types** (org-only; defaults are task, bug and feature, up to 25) | GitHub has no built-in "epic" level. Use an issue type or label plus sub-issues. |
-| Sub-task | **Sub-issue** | Up to eight levels and 100 per parent, and a sub-issue can sit in another repository. Jira's default is three fixed levels; do not rebuild more than you need. |
-| Scrum board and sprint | Projects board plus an **iteration field** | An iteration has a length in days or weeks, a start date and optional breaks, like a sprint. It is **not** a milestone; see trap 1. |
-| Workflow status (To Do, In Progress, Done) | A **single select field** on the Projects board, such as Status | The issue itself is only open or closed. Check which Jira workflow rules the team relies on; none carry over by themselves. |
-| Resolution (Done, Won't do, Duplicate) | The close reason on an issue (completed, not planned, duplicate) | Set when closing, and searchable with `reason:`. |
-| Priority | A priority label | Priority is not a built-in field on an issue. |
-| Component | Label such as `area:auth` | Flat, like Area Path. |
-| Fix version | **Milestone** | A release bucket that closes when it ships. |
-| Affects version | A field in the issue form, or a label | There is no built-in field. |
-| JQL | Issue search qualifiers, and Projects saved views | Search combines qualifiers with `AND`, `OR` and parentheses (`label:`, `no:`, `reason:`, `type:`, `milestone:`) and can be limited to an owner. It is not a query language with functions. |
-
-**Linking the two products.** The GitHub for Atlassian app connects a GitHub
-Cloud organization to a Jira Cloud site: a Jira site administrator and a GitHub
-organization owner must both approve it. Once connected, a Jira key in a branch
-name, a commit message or a pull request title links that work to the Jira item,
-and its development panel then shows the branches, commits and pull requests
-(workflows and deployments can be linked too). Smart commits can also comment
-on an item, log time or move its status from a commit message; new repositories
-in a linked account have them enabled by default, and Atlassian warns that a
-commit can be attributed to someone other than the person who pushed it, so
-some organizations switch them off.
-
-**What not to promise.** Atlassian's documentation describes development
-information flowing *into* Jira. It does not describe syncing GitHub issues with
-Jira items or carrying statuses between them, so never tell a user the two stay
-in step. If the team plans in Jira, keep one source of truth for each piece of
-work: planning and status in Jira, code and review in GitHub, with the key in
-the branch name and the pull request title. Mirroring every Jira item as a
-GitHub issue creates two records that drift. GitHub Enterprise Server connects
-through a separate process that this section does not cover.
-
-The closure gate does not change: a criterion is met when its evidence is
-recorded, wherever the criteria live. This repository's own conventions
-(`Refs #N`, `gh issue develop`) assume GitHub issues; for work tracked in Jira,
-put the key where the tooling looks for it and the evidence in the pull
-request.
-
-Sources, read 2026-10-10: Atlassian Support pages on [work item
-keys](https://support.atlassian.com/jira-software-cloud/docs/what-is-an-issue/),
-the [work type
-hierarchy](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/),
-[statuses, priority and
-resolution](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/),
-[sprints](https://support.atlassian.com/jira-software-cloud/docs/what-is-a-sprint/),
-[versions](https://support.atlassian.com/jira-cloud-administration/docs/manage-versions/),
-[JQL](https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/),
-[connecting
-GitHub](https://support.atlassian.com/jira-cloud-administration/docs/integrate-with-github/),
-[linking development
-work](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/)
-and [smart
-commits](https://support.atlassian.com/jira-cloud-administration/docs/enable-smart-commits/);
-GitHub Docs pages on [iteration
-fields](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields),
-[sub-issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues),
-[issue
-types](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types-in-an-organization)
-and [issue
-search](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests).
+Jira user. Read [jira.md](jira.md) whenever someone asks how Jira concepts
+(sprints, fix versions, components, JQL, workflow statuses, sub-tasks) map to
+GitHub, or how Jira Cloud and GitHub link through GitHub for Atlassian.
 
 ## Planning a migration to GitHub
 
-This skill explains; it does not move anything. Use this section when the
-question is "how do we move our whole estate" rather than "what is the
-equivalent". It applies to Azure DevOps, Bitbucket, Jenkins and TFS sources.
-
-### 1. Classify before you move
-
-Put every repository and every pipeline in one of three tiers: **easy to
-migrate**, **needs some work**, **not migratable as it is**. Use objective,
-tool-reported signals so the answer is the same for every source system.
-
-| Signal | What it decides |
-|---|---|
-| Repository size | GitHub recommends repositories under 1 GB, strongly under 5 GB; over that it needs splitting or history work |
-| Largest tracked file | GitHub warns at 50 MiB and blocks above 100 MiB; Git LFS or removal is needed before the push |
-| Version control | TFVC must become Git first; that is a separate conversion, not a copy |
-| Pipeline conversion | Convertible with no unsupported steps is easy; converted with unsupported or unknown steps needs rework; unsupported is rebuilt as Actions |
-
-The cut-offs are your own choice inside GitHub's fixed limits; one assessment
-used 2 GB and 5 GB. Whether a repository is empty or dormant is a separate
-retention decision (archive or delete), not a complexity score. For Jenkins,
-GitHub Actions Importer has `audit` (analyze the footprint), `forecast`,
-`dry-run` (convert one pipeline and print the workflow) and `migrate` (convert
-and open a pull request). GitHub's page says mandatory build tools, scripted
-pipelines, secrets, self-hosted runners and unknown plugins are migrated
-manually, so expect most of a large Jenkins estate to land in "needs some work".
-
-### 2. Standardization is a separate screen
-
-A repository that converts cleanly can still be unfit to move: no owner, no
-branch rules, hardcoded credentials, copied pipelines, committed binaries.
-Check each one against the baseline in `github-repo-configure` ("The minimum
-baseline"). Fix what fails, or record a dated exception with an approver, before
-it counts as migrated. Moving it unchanged only relocates the problem.
-
-### 3. Tools and sources
-
-GitHub Enterprise Importer migrates repositories from Azure DevOps Cloud,
-Bitbucket Server and Data Center (5.14 and later), GitLab, GitHub Enterprise
-Server and GitHub.com. Bitbucket Cloud is not in that list, and the classic
-"Import repository" importer is not available on GHE.com. Pipelines are a
-separate job (Actions Importer above, or a rewrite). Migrate a submodule before
-the repository that contains it and rewrite its URL, because the parent will not
-build otherwise.
-
-### 4. Sequence and who does the work
-
-Stand up the governed platform first: identity, repository creation rules, the
-security baseline and audit-log streaming, before any workload moves. This phase
-is easy to underestimate; do not compress it to shorten the schedule. Then move
-the most similar source first (existing GitHub organizations), then the next
-source, and the hardest last (very large repositories, automation that must be
-rebuilt). The platform team owns the platform and its guardrails; each team
-migrates its own repositories and pipelines with runbooks, templates and a
-support channel. Run representative pilots, and measure them, before you retire
-any existing scanner or change any licence.
-
-### 5. GitHub Enterprise Cloud with data residency (GHE.com)
-
-GHE.com uses Enterprise Managed Users (EMU): the identity provider provisions
-every account. Checked on 2026-10-22 against GitHub Docs:
-
-- **Not available, by design:** public repositories and gists, and the classic
-  importer. Use internal repositories for sharing inside the enterprise.
-- **Not available yet (may change):** macOS GitHub-hosted runners, Maven and
-  Gradle in GitHub Packages, the GitHub Marketplace for browsing or installing,
-  dependency insights, and audit-log streaming to Amazon S3 with OIDC.
-- **Works differently:** the API, container registry, raw-content, SSH clone,
-  OIDC issuer and SCIM URLs move to your enterprise subdomain, so every script,
-  workflow or integration that hard-codes `github.com`, `ghcr.io` or
-  `githubusercontent.com` needs updating. Every API request must be
-  authenticated, and `GITHUB_TOKEN` does not reach resources on GitHub.com.
-  Actions that call `api.github.com` may fail unless the author supports it.
-  A managed user account cannot create public content or collaborate outside the
-  enterprise.
-
-### 6. The change is in how people work
-
-Git and GitHub branching, pull requests, review and CI differ materially from
-Bitbucket, Azure DevOps and Jenkins. Plan and resource training and support as
-part of the programme; teams that treat it as a tooling swap carry old habits
-onto the new platform.
-
-Sources: GitHub Docs pages on GitHub Enterprise Importer, Actions Importer for
-Jenkins, large files, and GHE.com features and Enterprise Managed Users, read
-2026-10-22. They carry no update date, so recheck a limit before you rely on it.
-Not checked: which pipeline sources Actions Importer supports other than
-Jenkins, TFVC conversion tools, and Copilot plans on managed accounts.
+Read [migration-planning.md](migration-planning.md) when the question is "how do
+we move our whole estate" (Azure DevOps, Bitbucket, Jenkins, GitLab, or TFS)
+rather than "what is the equivalent" — it covers readiness tiers, the
+standardization screen, GitHub Enterprise Importer and Actions Importer,
+migration sequence, and GitHub Enterprise Cloud with data residency (GHE.com /
+Enterprise Managed Users) differences.
 
 ## Setting up a repo the way you had it in ADO
 

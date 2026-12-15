@@ -18,7 +18,14 @@ read the thing.
 gh pr view <N>                     # title, body, linked issue, checks, reviewers
 gh pr diff <N>                     # the change itself
 gh pr checks <N>                   # CI state, per leg
+gh api --paginate repos/{owner}/{repo}/pulls/<N>/comments \
+  --jq '.[] | {id, path, line, user: .user.login, body}'  # inline review threads
 ```
+
+`gh pr view` shows top-level comments and review summaries, not line-level
+inline review threads — always check `/pulls/<N>/comments` (or GraphQL
+`reviewThreads`, see `github-hygiene`'s `pr-reviews-and-recovery.md`) before
+assuming you have seen all existing feedback.
 
 Three questions, in order:
 
@@ -77,7 +84,14 @@ gh pr review <N> --approve  -b "<why it's good to go>"
 gh pr review <N> --request-changes -b "<what must change, specifically>"
 gh pr review <N> --comment  -b "<observations, no verdict>"
 gh pr comment <N> -b "<general discussion, not a review verdict>"
+# Reply inside an existing inline review thread (not as a top-level comment):
+gh api -X POST repos/{owner}/{repo}/pulls/<N>/comments/<comment-id>/replies \
+  -f body="<reply>"
 ```
+
+Resolving an inline review thread uses the GraphQL `resolveReviewThread`
+mutation (there is no `gh pr review --resolve` flag; see `github-hygiene`'s
+`pr-reviews-and-recovery.md` for the query and mutation).
 
 **Pick the verdict deliberately** — `--comment` is not a soft "request changes".
 A PR sitting with only comments looks unreviewed to the author.
@@ -97,6 +111,17 @@ remarks with `nit:` so the author knows what actually holds up the merge.
 **Anything you find that is out of scope for this PR becomes an issue**, not a
 review comment demanding it be fixed here. Review scope is the diff in front of
 you; `github-issue-first` handles the rest.
+
+## Verifying AI and Copilot review comments
+
+Automated review tools (GitHub Copilot code review, bot reviewers) surface
+useful leads, not verdicts. When reviewing a PR that carries AI comments:
+
+- Verify each comment against the actual diff and tests before endorsing it.
+- Flag false positives or out-of-scope suggestions explicitly so the author does
+  not spend time applying broken advice.
+- Never treat an automated review comment or check as substituting for a human
+  review verdict.
 
 ## Approving is not merging
 
@@ -135,8 +160,11 @@ Submitting a PR from a fork, syncing it with upstream, or responding to review o
 | Mistake | Fix |
 |---|---|
 | Approving without checking the branch out | `gh pr checkout <N>` and run the suite for anything non-trivial |
+| Reading only `gh pr view` and missing inline threads | Query `gh api --paginate repos/{owner}/{repo}/pulls/<N>/comments` or GraphQL `reviewThreads` |
+| Replying to an inline comment with `gh pr comment` | Reply in-thread via `POST .../pulls/<N>/comments/<comment-id>/replies` |
 | Running a contributor's test suite before reading the diff | Read first — install scripts and workflow edits execute code |
 | `--comment` when you mean "this can't merge" | Use `--request-changes`; comments read as "reviewed, no objection" |
+| Endorsing Copilot/bot review comments without checking the code | Verify every automated claim against the diff and tests first |
 | Blocking on formatting | Add a linter to CI and file the issue |
 | Demanding out-of-scope fixes in review | File an issue; keep the review to the diff |
 | Approving own PR to clear branch protection | Say it's unreviewed instead |
