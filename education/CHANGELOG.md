@@ -113,6 +113,29 @@ following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Education examples improvements (#384):
+  - `examples/mermaid-diagram-types-showcase.md`: removed hardcoded
+    `theme: "base"`, light `themeVariables`, and light-only fills so all 33
+    copyable diagrams adapt cleanly to dark and light themes; reorganized all
+    33 diagram types into six purpose-based categories matching the quick-pick
+    table; removed the contradictory stale `2026-09-30` GitHub-rendering note;
+    and added a **Styling, looks, and Mermaid 12 visual features** section
+    (light/dark theming, `look: "handDrawn"`, BPMN flowchart shapes,
+    `layout: grid`, and flowchart step animation).
+  - `examples/markdown-showcase.md`: added an embedded repo SVG and theme-aware
+    `<picture>` syntax, PR `suggestion` blocks, nested four-backtick fences,
+    GitHub code permalinks and cross-repo references, inline hex colour chips,
+    the literal `\$` escaping tip in Math, `<br>` inside a table cell, and a
+    note explaining `markdownlint-disable` comments in Raw view.
+  - `examples/markdown-formatting-showcase.md`: brought to parity with
+    `markdown-showcase.md` (alerts, `diff` and `mermaid` blocks, nested fences,
+    PR suggestions, colour chips, reference/relative/anchor links, `<picture>`,
+    GitHub references, Math, `<kbd>`/`<sub>`/`<sup>`/`<ins>`, and escaping/HTML
+    comments).
+  - `examples/ai-tooling-taxonomy.md`: replaced unexplained "source taxonomy"
+    wording with self-contained phrasing and aligned the top IDE/CLI policy
+    note with `Module 0.11` (IntelliJ IDEA).
+
 - The feedback note at the end of each module now points to
   `skills/github-issue-first/decisions-and-discussions.md`, where the
   Discussions guidance moved when `github-issue-first` was split (#354). No

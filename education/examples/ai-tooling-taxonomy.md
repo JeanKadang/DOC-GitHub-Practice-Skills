@@ -21,8 +21,10 @@ column **In this program** says which is which:
 | Install guide | The repository has an install guide for it (see `docs/`), but no lesson |
 | No | Classified here only; not covered by the program |
 
-One policy applies throughout: for now, all Git activity in this program is
-done in **VS Code or on the command line**. GitHub Desktop and other Git clients
+One policy applies throughout: the main track does Git activity in **VS Code or
+on the command line**, with a conditional setup path for **IntelliJ IDEA**
+([Module 0.11](../0_prerequisites/module-0-11-use-intellij-idea-with-git-github-and-an-llm.md))
+for JVM and JetBrains teams. Standalone Git GUI clients such as GitHub Desktop
 are classified below because they exist, and are deliberately not covered (see
 the tools note in the education README).
 
@@ -223,9 +225,9 @@ terminal.
 A note on this category: the category answers *what a tool does* (assistant,
 coding assistant, agent), while "CLI" describes *where it runs*. Several
 products are agents that also run in a terminal, which is why Claude Code,
-Codex, and GitHub Copilot CLI appear in both lists. The source taxonomy listed
-"Claude CLI" and "ChatGPT CLI" here; the next section explains why this page
-does not.
+Codex, and GitHub Copilot CLI appear in both lists. Commonly heard names such
+as "Claude CLI" and "ChatGPT CLI" are intentionally omitted here; the naming
+notes below explain why.
 
 ## Product classification matrix
 
@@ -265,26 +267,26 @@ products that exist today:
 | General AI assistant | Claude | ChatGPT |
 | AI development agent (terminal, IDE, web, desktop) | Claude Code | Codex (Codex CLI, IDE extension, cloud, desktop app) |
 
-The source taxonomy also paired "Claude CLI" with "ChatGPT CLI" as a third row.
-Neither is a separate official product, so that row is removed here.
+Informal shorthand such as "Claude CLI" or "ChatGPT CLI" is omitted because
+neither is a separate official product.
 
 ## Naming and status notes
 
 What was checked on 2026-10-01, and what it found:
 
-| Name in the source taxonomy | Finding |
+| Name checked | Finding |
 | --- | --- |
 | Claude CLI | Not a separate product. Anthropic's terminal tool is **Claude Code**, which also runs in IDEs, a desktop app, and the web ([Claude Code overview](https://code.claude.com/docs/en/overview)). This page lists Claude Code instead. |
 | ChatGPT CLI | Not an official OpenAI product. Several community projects use the name (for example [kardolus/chatgpt-cli](https://github.com/kardolus/chatgpt-cli)). OpenAI's official terminal tool is **Codex CLI**, which also runs as an IDE extension, in the cloud, and as a desktop app ([Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli)). |
-| (missing) GitHub Copilot CLI | Missing from the source taxonomy and added here. It is GitHub's official terminal tool ([About GitHub Copilot CLI](https://docs.github.com/copilot/concepts/agents/about-copilot-cli)), and this repository's installer targets it. |
+| GitHub Copilot CLI | Included here because it is GitHub's official terminal tool ([About GitHub Copilot CLI](https://docs.github.com/copilot/concepts/agents/about-copilot-cli)), and this repository's installer targets it. |
 | Codeium | The Codeium extension was renamed the **Windsurf Plugin** in April 2025, when the company rebranded to Windsurf ([rebrand announcement](https://devin.ai/blog/windsurf-rebrand-announcement)). Secondary sources report that the Windsurf editor was renamed Devin Desktop on 2 June 2026; this has not been confirmed on the vendor's own page, so treat it as reported. |
 | Amazon Q Developer | Secondary sources report that AWS stopped new sign-ups on 15 May 2026, set end of support for 30 April 2027, and replaced it with Kiro (the Q command-line tool became Kiro CLI). This has not been confirmed on an AWS page, so check AWS before relying on it. |
-| Microsoft Copilot and GitHub Copilot | Kept as two separate products, as in the source taxonomy. |
+| Microsoft Copilot and GitHub Copilot | Listed as two separate products because they serve different roles (general AI assistant versus AI coding assistant). |
 
-**Not checked:** Cursor, Gemini and Gemini CLI, Cline, Aider, Continue.dev,
-Tabnine, Perplexity, Le Chat, Meta AI, JetBrains AI Assistant, and the
-developer and source control tools were kept as listed in the source taxonomy
-and were not verified individually.
+**Not individually verified on 2026-10-01:** Cursor, Gemini and Gemini CLI,
+Cline, Aider, Continue.dev, Tabnine, Perplexity, Le Chat, Meta AI, JetBrains AI
+Assistant, and the developer and source control tools listed above were not
+re-verified individually on that date.
 
 ## Deciding where a new product belongs
 
@@ -323,5 +325,5 @@ Code is an AI development agent that happens to have a terminal interface.
 - VS Code is an IDE. The `code` command (VS Code CLI) is a developer CLI.
   GitHub Desktop is a source control tool, and is not covered by this program.
 - Cursor and Windsurf are the emerging AI-first IDEs.
-- Check the vendor's page before you rely on a product name: several of the
-  names in the source taxonomy had changed or were never official.
+- Check the vendor's page before you rely on a product name: several widely
+  circulated names have changed or were never official products.
