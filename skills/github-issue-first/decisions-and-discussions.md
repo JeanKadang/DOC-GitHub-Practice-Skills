@@ -81,7 +81,8 @@ preview/GraphQL-only with no built-in convert command, so do it explicitly:
 
 Never let a discussion silently duplicate an issue that already tracks the
 same work — link them together the moment you notice, the same way you'd
-record a dependency between two issues (see below).
+record a dependency between two issues (see "Dependencies between issues" in
+`SKILL.md`).
 
 Coming from Azure DevOps or Jira, see `github-for-ado-users` for how these map to
 what you had.

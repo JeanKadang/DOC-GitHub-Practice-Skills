@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub Security Response"
-  short_description: "Handle GitHub repository security findings"
-  default_prompt: "Use $github-security-response to handle this repository security finding safely."
+  short_description: "Handle leaked secrets, confidential docs, advisories, and alerts"
+  default_prompt: "Use $github-security-response to handle this repository security or confidential-disclosure finding safely."

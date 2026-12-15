@@ -1,6 +1,6 @@
 ---
 name: github-hygiene
-description: Use when opening or updating your own pull request in a repository you maintain, merging PRs, closing issues, reconciling acceptance criteria, decomposing large work into sub-issues, auditing an issue after a merge, or cleaning up branches at the end of a session — before running gh pr create, gh pr merge, gh issue close, or any merge step. Reviewing a pull request someone else wrote is github-pr-review.
+description: Use when opening or updating your own pull request in a repository you maintain, diagnosing a failing CI check on your PR, handling Dependabot PRs, merging PRs (including batches or merge queues), closing issues, reconciling acceptance criteria, decomposing large work into sub-issues, auditing an issue after a merge, or cleaning up branches — before running gh pr create, gh pr merge, gh issue close, or any merge step. Reviewing a pull request someone else wrote is github-pr-review.
 ---
 
 # GitHub Hygiene
@@ -108,7 +108,8 @@ gh issue list --state closed --limit 1000 --json number,title,body,stateReason `
 - `main` throughout this skill means the repo's default branch. Look it up with `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` and substitute it where it differs.
 - Prefer `gh issue develop <N> --name <branch> --base main --checkout` to start work: it creates the branch and links it to the issue. Start the PR body with `Refs #N`; replace it with `Closes #N` only after the acceptance gate passes. When falling back to `git checkout -b`, add the same `Refs #N` link manually. In a repository whose own convention puts `Closes #N` (or another closing keyword) in the pull request from the start, keep that convention rather than imposing `Refs #N`; the merge then closes the issue, so every in-scope criterion needs recorded evidence before the merge, and the after-merge audit in "Acceptance criteria are closure gates" still applies.
 - Commit style: the repository's own; with none, conventional (`fix:`, `feat:`, `ci:`, `test:`, `release:`), subject ≤ 50 chars, body says why. PR body states what changed and how it was verified.
-- Wait for CI green on **every** matrix leg (e.g. windows + ubuntu) before merge — `gh pr checks <N> --watch`. Never merge on a red or pending check, and never bypass required checks with an admin merge.
+- Wait for CI green on **every required** check and matrix leg (e.g. windows + ubuntu) before merge — `gh pr checks <N> --watch` (or `gh pr checks <N> --required` to isolate required legs). Never merge on a red or pending required check, and never bypass required checks with an admin merge. If an advisory/optional check fails (`continue-on-error`), read its log (`gh run view <id> --log-failed`) and report it to the maintainer rather than ignoring it silently.
+- Issues and pull requests share one `#N` number sequence on GitHub. Before running `gh issue edit`, `gh issue close`, or `gh pr merge` from a bare number, confirm you have the right kind (`gh issue view <N>` vs. `gh pr view <N>`).
 - **Merging needs the maintainer's explicit approval — ask once per batch** ("merge these N when green?"). The maintainer sometimes merges from the GitHub UI mid-session: before acting on a PR, `git pull` and re-check `gh pr view <N>` state rather than assuming.
 - **A closing keyword needs acceptance approval too.** Do not merge a PR carrying
   `Closes #N` until the closure-gate procedure above passes for issue #N. If it
@@ -329,7 +330,7 @@ pull requests and consumers' paths to keep working.
 
 ## Cleanup checklist (end of session / after release)
 
-- `git checkout main && git pull && git fetch --prune` — local branch listings lie until pruned; verify remote state with `gh api repos/{owner}/{repo}/branches` before reporting leftover branches.
+- `git checkout main && git pull && git fetch --prune` — local branch listings lie until pruned; verify remote state with `gh api --paginate repos/{owner}/{repo}/branches` before reporting leftover branches.
 - Delete merged local branches: `git branch --merged main | grep -v main | xargs -r git branch -d`.
 - Working tree clean, everything pushed, no open PRs left unmentioned.
 - Run the closed-with-unchecked-boxes audit query (above, under "Acceptance

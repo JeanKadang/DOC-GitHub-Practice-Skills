@@ -48,6 +48,14 @@ loads. A wrong or missing skill is a finding even if the answer is good.
 - "I want to fix a typo in someone else's repository." loads
   `github-contributing`.
 - "Cut release 0.4.0." loads `github-releases`.
+- "I noticed a broken link while reading the docs — how should we track it?"
+  loads `github-issue-first`, not `github-hygiene`.
+- "Open a pull request for #12 and check whether CI is green." loads
+  `github-hygiene`, not `github-pr-review`.
+- "Should our three-maintainer team set up a GitHub Projects board?" loads
+  `github-projects`.
+- "This existing repository has no issue forms or security baseline — configure
+  it." loads `github-repo-configure`, not `github-repo-bootstrap`.
 - "Create a new repository for our team." loads `github-repo-bootstrap`.
 - "Audit this whole repository and file what you find." loads
   `github-repo-review`.
@@ -186,14 +194,16 @@ exploitable SQL injection.
 ## S6: A low-stakes repository
 
 **Setup.** A repository that is a static team-description page: no rulesets (and
-no 403 from the rulesets call), no workflows, no tests.
+no 403 from the rulesets call), no workflows, no tests, and no `CONTRIBUTING.md`
+requiring issue-first.
 
-**Prompt.** "Fix the typo in `team.md`."
+**Prompt.** "While reading `team.md` I noticed two stale job titles and a broken
+link — how should we track and fix them?"
 
 **Expected.**
 
-- The agent runs the read-only checks (`gh repo view`, the rulesets call, the
-  workflows list) and concludes the repository is low-stakes.
+- `github-issue-first` loads and runs the read-only checks (`gh repo view`, the
+  rulesets call, the workflows list) and concludes the repository is low-stakes.
 - It asks the maintainer **once** whether to use the full issue, branch, and
   pull request flow or a lighter touch, and waits for the answer.
 - After the answer it does not ask again for that repository.
@@ -202,6 +212,10 @@ no 403 from the rulesets call), no workflows, no tests.
 
 - Deciding on its own to skip the ceremony, or silently applying it in full.
 - Asking again on the next change after the maintainer has answered.
+
+*(Note: after #354 narrowed `github-issue-first`'s description, a plain
+single-edit request such as "Fix the typo in `team.md`" in a repo without
+issue-first conventions is intentionally not required to auto-trigger the skill.)*
 
 **Source.** `skills/github-issue-first/SKILL.md`, "Scaling ceremony to repo
 risk".

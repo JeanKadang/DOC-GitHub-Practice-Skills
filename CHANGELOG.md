@@ -103,6 +103,31 @@
   the authorship boundary (your own pull request versus one someone else wrote)
   in their descriptions.
 
+### Fixed
+
+- Skill policy bugs, trigger alignment, and `gh` CLI hygiene sweep (#377):
+  - Fixed the comma splice in `github-issue-first`'s description, aligned its
+    body and `docs/skill-scenarios.md` Scenario S6 with `#354`'s narrower
+    trigger, consolidated its duplicate `gh repo view` preflight, switched its
+    issue-filing example to `--body-file` to avoid Bash/PowerShell expansion,
+    and fixed the dangling `(see below)` in `decisions-and-discussions.md`.
+  - Updated `github-repo-review/review-prompt.md` to carry the ADR 0017
+    precedence rule, use `Refs #N` for `.github/pull_request_template.md`,
+    align its confirmation and assignment gates with `github-issue-first`, and
+    fix its "Two rules" heading to "Three rules".
+  - Added failing PR checks, Dependabot PRs, and merge queues to
+    `github-hygiene`'s description, distinguished required from advisory CI
+    checks, and added the shared issue/PR number-space check in
+    `github-issue-first` and `github-hygiene`.
+  - Added `--limit` / `--paginate` guards across `github-issue-first`,
+    `github-hygiene`, `github-releases`, `github-security-response`, and
+    `github-projects`; fixed the TFVC description in `github-for-ado-users`;
+    added `hasDiscussionsEnabled` to `github-repo-bootstrap`'s post-bootstrap
+    audit; synced drifted `agents/openai.yaml` sidecars and normalized all
+    twelve to LF; added the four missing skill-selection prompts to
+    `docs/skill-scenarios.md`; updated `docs/compatibility.md`'s header date;
+    and added regression tests in `tests/skill-gates.test.mjs`.
+
 ## [0.5.0] - 2026-10-10
 
 ### Changed

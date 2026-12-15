@@ -188,3 +188,44 @@ test('github-releases says to keep dependency code away from a write token (#128
   assert.match(body, /publish from a separate job that needs it and alone has write permission/);
   assert.match(body, /tagged commit is on the default branch and that the changelog section exists/);
 });
+
+// Cross-skill precedence and hygiene guards (#352, #377).
+test('every canonical skill and review-prompt.md carries the ADR 0017 precedence rule (#377)', async () => {
+  const inventory = JSON.parse(
+    await readFile(join(repoRoot, 'contracts', 'skill-inventory.json'), 'utf8'),
+  );
+  const precedence =
+    "**Repository conventions win over this skill's defaults** — labels, branch names, commit style, milestones, assignment, and closing-keyword spelling follow what the repository documents or already does";
+  for (const entry of inventory.skills) {
+    const body = await skill(entry.name);
+    assert.ok(body.includes(precedence), `${entry.name}/SKILL.md is missing the ADR 0017 precedence rule`);
+  }
+  const prompt = await readFile(join(repoRoot, 'skills', 'github-repo-review', 'review-prompt.md'), 'utf8');
+  assert.ok(prompt.includes(precedence), 'skills/github-repo-review/review-prompt.md is missing the ADR 0017 precedence rule');
+});
+
+test('all agents/openai.yaml sidecars use LF line endings (#377)', async () => {
+  const inventory = JSON.parse(
+    await readFile(join(repoRoot, 'contracts', 'skill-inventory.json'), 'utf8'),
+  );
+  const crlf = [];
+  for (const entry of inventory.skills) {
+    const raw = await readFile(join(repoRoot, 'skills', entry.name, 'agents', 'openai.yaml'), 'utf8');
+    if (raw.includes('\r')) crlf.push(entry.name);
+  }
+  assert.deepEqual(crlf, [], `openai.yaml files with CRLF line endings: ${crlf.join(', ')}`);
+});
+
+test('review-prompt.md PR template row aligns with Refs #N and decisions-and-discussions has no dangling see-below (#377)', async () => {
+  const prompt = await readFile(join(repoRoot, 'skills', 'github-repo-review', 'review-prompt.md'), 'utf8');
+  const prRow = prompt.split(/\r?\n/).find((line) => /pull_request_template\.md/i.test(line));
+  assert.ok(prRow, 'review-prompt.md must have a pull_request_template.md row');
+  assert.match(prRow, /Refs #N/);
+  assert.doesNotMatch(prompt, /Two rules when reporting these:/);
+  const decisions = await readFile(
+    join(repoRoot, 'skills', 'github-issue-first', 'decisions-and-discussions.md'),
+    'utf8',
+  );
+  assert.doesNotMatch(decisions, /\(see below\)/i);
+});
+

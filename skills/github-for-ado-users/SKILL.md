@@ -15,11 +15,11 @@ breaks weeks later.
 **If your team's Azure DevOps or TFS project uses TFVC rather than Git
 repos, everything below is the wrong layer to start at.** This mapping
 table is GitHub-vs-ADO *process* vocabulary — work items, boards, pipelines.
-TFVC vs Git is a different, more fundamental jump: TFVC checks files out
-from one central server one at a time, and only one person can hold the
-lock on a file at once; Git gives every clone the entire history, and
-every commit happens locally, before anyone pushes anywhere — there's no
-central lock to wait for. No amount of relabeling nouns bridges that gap;
+TFVC vs Git is a different, more fundamental jump: TFVC is centralized — history
+lives on one server, check-ins go straight to that server, and older server
+workspaces can even lock files; Git is distributed — every clone holds the full
+history, branches are cheap and local, and commits happen locally before anyone
+pushes anywhere. No amount of relabeling nouns bridges that gap;
 it has to be learned as its own concept before the table below is useful.
 The two sentences above are enough to name the jump; if the person wants it in
 plain terms, explain distributed version control before the mapping table.
