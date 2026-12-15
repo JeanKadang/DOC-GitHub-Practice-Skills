@@ -798,27 +798,36 @@ flowchart LR
 
 ### Step animation in flowcharts
 
-**Use for:** Walking a reader hop-by-hop through a request or review path. Give
-each edge an ID (`e1@-->`) and assign a `step` number; edges with the same step
-animate together.
+**Use for:** Walking a reader hop-by-hop through a request, CI pipeline, or
+review path. Give each edge an ID (`e1@-->`) and assign a `step` number;
+edges with the same step animate in parallel. `stepDuration` is measured in
+**seconds** (default `1`). For continuous marching-ants flow instead of
+numbered hops, use `e1@{ animate: true }`.
 
-**Preview note:** flowchart step animation was added in Mermaid 12.3. Static
-exports and older renderers draw the normal flowchart without the moving dot.
+**Preview note:** flowchart step animation was added in Mermaid 12.3. It
+respects `prefers-reduced-motion`, and static exports or older renderers draw
+the normal flowchart without the moving dot.
 
 ```mermaid
 ---
 config:
   flowchart:
     stepNumbers: true
-    stepDuration: 1500
+    stepDuration: 1.5
 ---
 flowchart LR
-    A[Open PR] e1@--> B[Run CI]
-    B e2@--> C[Review evidence]
-    C e3@--> D[Maintainer merges]
+    A[Open PR] e1@--> B[CI workflow]
+    B e2a@--> C1[Lint and validate]
+    B e2b@--> C2[OS matrix tests]
+    C1 e3a@--> D[Review evidence]
+    C2 e3b@--> D
+    D e4@--> E[Maintainer merges]
     e1@{ step: 1 }
-    e2@{ step: 2 }
-    e3@{ step: 3 }
+    e2a@{ step: 2 }
+    e2b@{ step: 2 }
+    e3a@{ step: 3 }
+    e3b@{ step: 3 }
+    e4@{ step: 4 }
 ```
 
 ## Make your own diagram clearer
