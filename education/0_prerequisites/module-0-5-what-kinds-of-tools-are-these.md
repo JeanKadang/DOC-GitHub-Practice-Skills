@@ -82,8 +82,14 @@ Two naming traps, as checked on 2026-10-01 (see the taxonomy for the sources):
 
 ## What this program covers
 
-Lessons and exercises use VS Code, the command line, GitHub, and GitHub's own
-Copilot coding agent ([Module 3.5](../3_advanced/module-3-5-actions-runners-and-agents.md)).
+Lessons and exercises use VS Code (with an IntelliJ IDEA setup path in
+[Module 0.11](module-0-11-use-intellij-idea-with-git-github-and-an-llm.md)), the
+command line, GitHub, GitHub Copilot in the editor ([Modules 1.6](../1_beginners/module-1-6-skills-instructions-and-mcp.md),
+[1.7](../1_beginners/module-1-7-working-with-an-assistant-day-to-day.md), and
+the [visual Copilot lessons](../lessons/copilot/README.md)), Copilot PR review
+([Module 4.9](../4_next-step/module-4-9-using-copilot-as-a-pull-request-reviewer.md)),
+and the Copilot coding agent ([Modules 3.5](../3_advanced/module-3-5-actions-runners-and-agents.md)
+and [4.10](../4_next-step/module-4-10-assigning-issues-to-the-copilot-coding-agent.md)).
 The repository has install guides for Claude, GitHub Copilot and Codex in
 `docs/`. Every other product in the taxonomy is classified there but not taught.
 

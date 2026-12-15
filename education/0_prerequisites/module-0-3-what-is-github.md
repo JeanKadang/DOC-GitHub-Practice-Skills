@@ -135,15 +135,17 @@ commands to check what a repo actually has configured before assuming,
 and `skills/github-issue-first/SKILL.md`'s "Scaling ceremony to repo risk"
 section is the fuller version of this same judgment call.
 
-## If you're coming from GitLab or Azure DevOps
+## If you're coming from another platform or a managed account
 
 The mechanism above is the same everywhere; the vocabulary and a few
-structural features differ. [Module 0.4: Coming from GitLab](module-0-4-coming-from-gitlab.md)
-maps them, and points to the `github-for-gitlab-users` and
-`github-for-ado-users` skills for the full detail.
-[Module 0.9: Coming from Azure DevOps](module-0-9-coming-from-azure-devops.md)
-and [Module 0.10: Coming from Jira](module-0-10-coming-from-jira.md) do the same
-for those two products.
+structural features differ. Read the matching page if you are moving from
+[GitLab (Module 0.4)](module-0-4-coming-from-gitlab.md),
+[Azure DevOps (Module 0.9)](module-0-9-coming-from-azure-devops.md),
+[Jira (Module 0.10)](module-0-10-coming-from-jira.md),
+[Bitbucket (Module 0.12)](module-0-12-coming-from-bitbucket.md), or
+[Jenkins (Module 0.13)](module-0-13-coming-from-jenkins.md). If your
+organization creates a managed account (EMU) or uses GHE.com, read
+[Module 0.14](module-0-14-using-github-with-a-managed-account.md) too.
 
 ## Self-check
 
@@ -165,12 +167,11 @@ Discussions section.
 
 ---
 
-Next: [Module 0.4: Coming from GitLab](module-0-4-coming-from-gitlab.md) if your
-team is moving from GitLab, [Module 0.9](module-0-9-coming-from-azure-devops.md)
-for Azure DevOps or [Module 0.10](module-0-10-coming-from-jira.md) for Jira;
-otherwise the
-[Module 0.6: What Is an LLM Assistant?](module-0-6-what-is-an-llm-assistant.md)
-(also required reading before Module 1.1 if you'll be using an AI coding
-assistant — most colleagues will), then
-[Module 1.1: Getting Started](../1_beginners/module-1-1-getting-started.md) —
-the hands-on version of everything defined above.
+Next: the conditional migration or managed-account page that matches your team
+([0.4](module-0-4-coming-from-gitlab.md), [0.9](module-0-9-coming-from-azure-devops.md),
+[0.10](module-0-10-coming-from-jira.md), [0.12](module-0-12-coming-from-bitbucket.md),
+[0.13](module-0-13-coming-from-jenkins.md), or
+[0.14](module-0-14-using-github-with-a-managed-account.md)); otherwise the two
+required AI prerequisites — [Module 0.5: What kinds of tools are these?](module-0-5-what-kinds-of-tools-are-these.md)
+and [Module 0.6: What Is an LLM Assistant?](module-0-6-what-is-an-llm-assistant.md) —
+then [Module 1.1: Getting Started](../1_beginners/module-1-1-getting-started.md).

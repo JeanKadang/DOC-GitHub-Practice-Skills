@@ -83,13 +83,33 @@ following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   and graphics list, the at-a-glance page and Modules 0.3 and 0.4 point to them.
   They are numbered 0.9 and 0.10, not 0.5 and 0.6, so no prerequisite is
   renumbered (ADR 0009, ADR 0015).
-
-### Added
-
 - `4_next-step/module-plan.md` groups the thirteen candidate modules into three
   tracks (agents and AI, automation and security, release and scale) and records
   a suggested build order with a reason for each step, noting that the pilot
   (#232) can reorder it (#281). Module numbers and entries are unchanged.
+
+### Fixed
+
+- Education bug sweep and unified onboarding (#382):
+  - Fixed `Module 1.2` (`git restore --staged` Mermaid arrow, missing
+    `git checkout conflict-a-<your-name>` in Step 3, SVG order, branch naming,
+    web-UI-only claim, and `Next:` link).
+  - Replaced "no converter" claims in `Module 0.4` (GitLab) and `Module 0.9`
+    (Azure DevOps) with accurate GitHub Actions Importer guidance matching
+    `Module 0.13` and `Module 4.12`.
+  - Sanitized the employer-specific initials rule in `Module 0.8` and
+    `Module 0.11`, and added macOS/Linux install notes to `Module 0.8`.
+  - Fixed `Module 4.12` (model answer checkout claim and `actions/download-artifact@v4`),
+    `Module 1.6` (`*.instructions.md` glob), `Module 1.3` (self-`@mention` in
+    model answer), broken `Next:` links (`0.3`, `0.4`, `0.6`, `1.2`, `2.9`),
+    and stale references in `Module 0.5`, `Module 0.6`,
+    `examples/ai-tooling-taxonomy.md`, and `AGENTS.md`.
+  - Reorganized `education/README.md` with a learner-first path chooser (moving
+    maintainer packaging notes to the bottom, fixing `Junie Ask and Code modes`
+    under `0.11`, and fixing routing/sandbox/timing omissions), connected
+    `trailhead-lab.html` to `lessons/sandbox.md` and the four visual lesson
+    tracks, and cross-linked `lessons/{vscode,copilot,ai}/` with their companion
+    numbered modules.
 
 ### Changed
 

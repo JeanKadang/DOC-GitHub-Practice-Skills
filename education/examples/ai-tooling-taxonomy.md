@@ -63,9 +63,9 @@ The primary workspaces for writing code.
 
 | Tool | In this program |
 | --- | --- |
-| Visual Studio Code (VS Code) | Yes |
+| Visual Studio Code (VS Code) | Yes (Modules 0.7, 0.8, visual lessons) |
 | Visual Studio | No |
-| IntelliJ IDEA | No |
+| IntelliJ IDEA | Yes (Module 0.11 setup path) |
 | WebStorm | No |
 | Rider | No |
 | Eclipse | No |
@@ -109,9 +109,9 @@ team collaboration.
 | --- | --- |
 | GitHub | Yes |
 | GitHub Desktop | No (excluded by policy, see above) |
-| GitLab | No (mapped to GitHub concepts in the `github-for-gitlab-users` skill) |
-| Bitbucket | No |
-| Azure DevOps Repos | No (mapped in the `github-for-ado-users` skill) |
+| GitLab | Mapped (Module 0.4, Module 4.12, `github-for-gitlab-users` skill) |
+| Bitbucket | Mapped (Module 0.12, `github-for-ado-users` migration planning) |
+| Azure DevOps Repos | Mapped (Module 0.9, `github-for-ado-users` skill) |
 | GitKraken | No |
 | Sourcetree | No |
 
@@ -163,9 +163,9 @@ AI that helps a developer while they actively write code.
 
 | Tool | In this program |
 | --- | --- |
-| GitHub Copilot | Install guide |
+| GitHub Copilot | Yes (Modules 1.6, 1.7, 4.9, visual Copilot lessons, install guide) |
 | Cursor AI | No |
-| JetBrains AI Assistant | No |
+| JetBrains AI Assistant | Yes (Module 0.11 setup path, with Junie) |
 | Tabnine | No |
 | Windsurf Plugin (the former Codeium extension, see the notes below) | No |
 | Continue.dev | No |
@@ -190,7 +190,7 @@ engineering tasks.
 | --- | --- |
 | Codex (OpenAI) | Install guide |
 | Claude Code (Anthropic) | Install guide |
-| GitHub Copilot coding agent | Yes (Module 3.5) |
+| GitHub Copilot coding agent | Yes (Modules 3.5, 4.10) |
 | GitHub Copilot CLI | Install guide |
 | Cline | No |
 | Aider | No |

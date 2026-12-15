@@ -178,16 +178,22 @@ agent, or a command-line tool)? The [developer and AI tooling taxonomy](../examp
 is a lookup page that lists them, with product names checked on a stated date, and
 [Module 0.5](module-0-5-what-kinds-of-tools-are-these.md) explains the kinds.
 
-This page is required. The rest of the LLM track stays optional as it lands:
+This page is required. The rest of the LLM track stays optional:
 [Module 1.6](../1_beginners/module-1-6-skills-instructions-and-mcp.md),
-[Module 1.7](../1_beginners/module-1-7-working-with-an-assistant-day-to-day.md) and
-[Module 2.9](../2_intermediate/module-2-9-safety-with-skills-and-mcp-servers.md)
-exist today, and a module on reviewing changes an AI agent wrote is planned in
-[the next-step plan](../4_next-step/module-plan.md) and tracked in issue #230.
-Further tiers are scoped as separate issues, not as empty folders. For
-getting a specific tool installed right now, see
+[Module 1.7](../1_beginners/module-1-7-working-with-an-assistant-day-to-day.md),
+[Module 2.9](../2_intermediate/module-2-9-safety-with-skills-and-mcp-servers.md),
+and the next-step AI modules
+([4.1](../4_next-step/module-4-1-reviewing-changes-an-ai-agent-wrote.md),
+[4.9](../4_next-step/module-4-9-using-copilot-as-a-pull-request-reviewer.md),
+[4.10](../4_next-step/module-4-10-assigning-issues-to-the-copilot-coding-agent.md),
+and [4.13](../4_next-step/module-4-13-writing-an-instruction-file-for-your-repository.md)),
+plus the short [visual AI literacy lessons](../lessons/ai/README.md) on model
+choice and Thinking effort. For getting a specific tool installed right now, see
 [docs/claude.md](../../docs/claude.md),
 [docs/copilot.md](../../docs/copilot.md),
 or [docs/openai-codex.md](../../docs/openai-codex.md) — or, for the rest of your
 local setup, [Module 0.7](module-0-7-set-up-vs-code.md) and
 [Module 0.8](module-0-8-connect-vs-code-to-git-github-and-an-llm.md).
+
+Next: [Module 1.1: Getting Started](../1_beginners/module-1-1-getting-started.md)
+(or jump straight into the [visual lessons and Trailhead Lab](../lessons/README.md)).

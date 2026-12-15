@@ -14,4 +14,10 @@ and AI configuration.
 | [Review and open a PR](03-review-and-open-a-pr.md) | Inspect the diff, run browser checks and write the handoff | 15 min |
 
 Use the paper path in each lesson if Copilot is unavailable.
+For deeper workflows, see [Module 1.6 (instructions, skills, MCP)](../../1_beginners/module-1-6-skills-instructions-and-mcp.md),
+[Module 1.7 (daily assistant routine)](../../1_beginners/module-1-7-working-with-an-assistant-day-to-day.md),
+[Module 4.9 (Copilot PR review)](../../4_next-step/module-4-9-using-copilot-as-a-pull-request-reviewer.md),
+[Module 4.10 (Copilot coding agent)](../../4_next-step/module-4-10-assigning-issues-to-the-copilot-coding-agent.md),
+and [Module 4.13 (instruction files)](../../4_next-step/module-4-13-writing-an-instruction-file-for-your-repository.md).
+
 [Next: AI literacy](../ai/README.md) · [All visual lessons](../README.md)

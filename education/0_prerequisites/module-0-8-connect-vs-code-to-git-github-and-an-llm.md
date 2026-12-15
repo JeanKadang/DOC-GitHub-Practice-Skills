@@ -64,15 +64,15 @@ skippable if already done, but do them in this order the first time since the
 later steps go more smoothly with Git already present and configured. Only the
 GitHub CLI step is optional.
 
-## 1. Install Git (Windows)
+## 1. Install Git
 
-Fastest path, from a terminal (PowerShell or Command Prompt):
+On Windows (PowerShell or Command Prompt):
 
 ```powershell
 winget install --id Git.Git -e --source winget
 ```
 
-No `winget`, or it fails: download the installer directly from
+On macOS (`brew install git`, or `xcode-select --install`) and Linux (`sudo apt install git` or your distribution's package manager). No package manager, or it fails: download the installer directly from
 [git-scm.com/downloads](https://git-scm.com/downloads) and run it — the
 default options are fine for everyday use.
 
@@ -92,40 +92,39 @@ GitHub profile, so history cannot show who did what.
 
 ```mermaid
 flowchart TD
-    A[Which repository are you committing to?] --> B{A company repository?}
-    B -- Yes --> C[Company initials as the name,<br/>company email, exactly what<br/>your organization requires]
+    A[Which repository are you committing to?] --> B{An organization repository?}
+    B -- Yes --> C[Author name and work email<br/>per your organization's policy]
     B -- No --> D[Personal or private repository]
     D --> E[GitHub noreply address,<br/>or your own verified email]
-    C --> F{Company and personal work<br/>on one machine?}
+    C --> F{Work and personal repos<br/>on one machine?}
     E --> F
-    F -- Yes --> G["Company values in --global;<br/>personal values with --local<br/>inside each personal repository"]
+    F -- Yes --> G["Work values in --global;<br/>personal values with --local<br/>inside each personal repository"]
     F -- No --> H["Set it once with --global"]
 ```
 
-What this shows: which name and email to set. The company rule applies to
-company repositories, the GitHub noreply address is the default for your own, and
-when both live on one machine the personal values go inside each personal
-repository.
+What this shows: which name and email to set. Your organization's policy applies
+to work repositories, the GitHub noreply address is the default for personal
+ones, and when both live on one machine the personal values go inside each
+personal repository.
 
-**For company repositories, follow the company rule:** your name is your
-company initials only, and your email is your company email. Use exactly what
-your organization requires, not your full name or a personal address.
+**For work repositories, follow your organization's naming and email policy**
+(for example your full name or work handle, and your work email — never a
+personal email address unless your organization allows it):
 
 ```powershell
-git config --global user.name "XX"
-git config --global user.email "xx@company.example"  # replace with your company email (public-scan: allow, placeholder address)
+git config --global user.name "Your Name"
+git config --global user.email "you@company.example"  # replace with your work email (public-scan: allow, placeholder address)
 ```
 
-Replace `XX` with your company initials and the email with your company email.
-Both lines above are placeholders. If you are unsure of either, ask your
+Replace both placeholders with the name and work email your organization
+requires. If you are unsure what format your organization expects, ask your
 facilitator or admin before your first commit.
 
 ### Addendum: personal and private repositories
 
-The company rule applies to company repositories. For your own personal or
-private repositories, as a rule of thumb **use the GitHub noreply address**, so
-your real email is not written into every commit (and so stays out of public
-history, where it can be scraped).
+For your own personal or private repositories, as a rule of thumb **use the
+GitHub noreply address**, so your real email is not written into every commit
+(and so stays out of public history, where it can be scraped).
 
 | Option | Use it when |
 | --- | --- |
@@ -140,8 +139,8 @@ git config --global user.email "12345678+octocat@users.noreply.github.com"  # re
 ```
 
 `--global` applies to every repository on this machine. If you use one machine
-for both company and personal work, keep the company values in `--global` and
-set the personal values inside each personal repository instead:
+for both work and personal repositories, keep your work values in `--global` and
+set your personal values inside each personal repository instead:
 
 ```powershell
 git config --local user.name "Your Name"
@@ -178,13 +177,18 @@ wrong name, a setting inside the repository overrides the global one: run
 
 ## 4. Install and sign in to the GitHub CLI (only if you use `gh`)
 
-Skip this step if you only work in VS Code. Modules 2.5, 2.7 and 3.1 use the
+Skip this step if you only work in VS Code. Several intermediate and advanced
+modules (including Modules 2.1, 2.2, 2.4, 2.5, 2.7, 3.1, and 4.12) use the
 GitHub CLI (`gh`), and signing in to VS Code does not sign in `gh`; they are
 separate.
+
+On Windows:
 
 ```powershell
 winget install --id GitHub.cli -e --source winget
 ```
+
+On macOS (`brew install gh`) or Linux (see [cli.github.com](https://cli.github.com/)).
 
 Open a **new** terminal, then sign in and check:
 
@@ -220,8 +224,8 @@ approval, and you keep that approval on. Never paste a secret into a prompt.
 
 - Can you open a terminal in VS Code and run `git --version` successfully?
 - Do `git config --global user.name` and `git config --global user.email` print
-  your company initials and your company email (or, on a personal machine, your
-  name and your noreply address)?
+  the author name and work email your organization expects (or, on a personal
+  machine, your name and your noreply address)?
 - Does the Accounts icon show your GitHub username, not a "Sign in" prompt?
 - If you installed the GitHub CLI: does `gh auth status` say you are logged in?
 - Can you open your AI assistant in VS Code, and say what it needs your approval for?

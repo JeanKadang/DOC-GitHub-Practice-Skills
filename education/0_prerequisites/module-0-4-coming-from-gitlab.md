@@ -89,9 +89,10 @@ on GitHub day to day.
 Each is covered in full in the skill; here is the one-line version.
 
 - **`.gitlab-ci.yml` is not a file you rename.** GitLab CI is one file with
-  stages. GitHub Actions is a different system: several workflow files, a
-  different trigger model, and no converter. Plan a pipeline rewrite, not a
-  find-and-replace.
+  stages. GitHub Actions is a different system: several workflow files and a
+  different trigger model. GitHub Actions Importer can draft a starting point
+  (see [Module 4.12](../4_next-step/module-4-12-moving-a-gitlab-pipeline-to-actions.md)),
+  not a drop-in conversion — plan a pipeline rewrite, not a find-and-replace.
 - **Milestones may need to split in two.** If your milestones doubled as
   release buckets and time-boxed iterations, GitHub milestones only do the
   first. Cadence belongs in a Projects iteration field.
@@ -112,9 +113,9 @@ covers where a thought belongs.
 ## Where to go next
 
 - The `github-for-gitlab-users` skill, for any specific concept you are mapping.
-- [Module 1.1: Getting Started](../1_beginners/module-1-1-getting-started.md), the
-  hands-on part, once you have read the
-  [Module 0.6: What Is an LLM Assistant?](module-0-6-what-is-an-llm-assistant.md).
+- [Module 0.5: What kinds of tools are these?](module-0-5-what-kinds-of-tools-are-these.md)
+  and [Module 0.6: What Is an LLM Assistant?](module-0-6-what-is-an-llm-assistant.md)
+  (both required), then [Module 1.1: Getting Started](../1_beginners/module-1-1-getting-started.md).
 - If you come from Azure DevOps or Jira instead, read
   [Module 0.9](module-0-9-coming-from-azure-devops.md) or
   [Module 0.10](module-0-10-coming-from-jira.md), then use
@@ -138,5 +139,6 @@ Discussions section.
 
 ---
 
-Next: the [Module 0.6: What Is an LLM Assistant?](module-0-6-what-is-an-llm-assistant.md),
-then [Module 1.1: Getting Started](../1_beginners/module-1-1-getting-started.md).
+Next: [Module 0.5: What kinds of tools are these?](module-0-5-what-kinds-of-tools-are-these.md),
+then [Module 0.6: What Is an LLM Assistant?](module-0-6-what-is-an-llm-assistant.md)
+and [Module 1.1: Getting Started](../1_beginners/module-1-1-getting-started.md).
