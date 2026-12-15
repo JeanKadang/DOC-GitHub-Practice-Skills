@@ -144,21 +144,28 @@ indented to line up with the item's text:
 Columns are separated by pipes. The row of dashes sets each column's
 alignment: left, centred or right.
 
+<!-- markdownlint-disable MD033 -->
 | Check | Owner | Status | Duration (min) |
 | :--- | :---: | :---: | ---: |
 | Unit tests | **Release owner** | Passed | 4 |
 | Install on Windows | *Backup owner* | Passed | 12 |
 | Install on Linux | Release owner | `pending` | 9 |
 | Docs links | [Style guide][style-guide] | Passed | 2 |
+| Multi-line cell | First line<br>Second line | Passed | 1 |
 | Pipe in a cell | Use `\|` to show one | n/a | 0 |
+<!-- markdownlint-enable MD033 -->
 
-A cell holds inline formatting only: emphasis, code and links work, but a list
-or a code block does not.
+A cell holds inline formatting only: emphasis, code, links and `<br>` for line
+breaks work, but a list or a code block does not.
 
 ## Code
 
-Inline code uses single backticks, as in `npm run check`. A fenced block uses
-three backticks and a language name, which turns on syntax colouring.
+Inline code uses single backticks, as in `npm run check`. In GitHub issues,
+pull requests and discussions, an inline hex colour such as `#0d9488` also
+renders a small colour swatch next to the code span.
+
+A fenced block uses three backticks and a language name, which turns on syntax
+colouring.
 
 ```bash
 # Tag and push a release (example version)
@@ -188,6 +195,26 @@ A block with no language, or with `text`, is shown as plain monospace:
 Orchard 2.4.0
   released: example only
 ```
+
+To show a fenced code block *inside* another fenced block (for example, when
+quoting Markdown or a prompt in an issue), wrap the outer fence in **four**
+backticks:
+
+````markdown
+```bash
+npm run check
+```
+````
+
+In a GitHub pull request review comment, a `suggestion` fence proposes an exact
+replacement the author can apply with one click (shown inside four backticks
+here so you can see the syntax):
+
+````markdown
+```suggestion
+Run `npm run check` before tagging a release.
+```
+````
 
 ## Diagrams
 
@@ -222,16 +249,29 @@ There are several link forms, and each has a place:
 
 An image uses the link syntax with a leading exclamation mark. The text in
 the square brackets is the **alt text**: what a screen reader says, and what
-shows if the image fails to load. This page includes no image file, so the
-syntax is shown as code:
+shows if the image fails to load. Here is a real graphic from this repository:
 
-```markdown
-![A bar chart of checks passed per release](images/checks-per-release.png)
+![Markdown formatting for issues and pull requests](../graphics/module-1-3-markdown-for-issues-and-prs.svg)
+
+When a README graphic needs different colours in dark and light mode, GitHub
+supports the HTML `<picture>` element with `prefers-color-scheme`:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/diagram-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="images/diagram-light.svg">
+  <img alt="Release checklist flow" src="images/diagram-light.svg">
+</picture>
 ```
 
-On GitHub, `@username` mentions a person and notifies them, and `#123` links
-to issue or pull request 123 in the same repository. Both are shown as code
-here so that this page notifies nobody and points at nothing.
+On GitHub, `@username` mentions a person and notifies them, `#123` links to
+issue or pull request 123 in the same repository, and `owner/repo#123` links to
+an issue or pull request in another repository. Pasting a full commit permalink
+with line numbers (such as
+`https://github.com/owner/repo/blob/<commit-sha>/path/file.md#L10-L20`) on its
+own line in an issue or pull request comment renders an inline code preview
+card. All of these are shown as code here so that this page notifies nobody and
+points at nothing.
 
 ## Footnotes
 
@@ -245,7 +285,10 @@ as many as it needs, and GitHub numbers them in the order they are used.[^order]
 ## Collapsible sections
 
 Long optional detail can be folded away. This needs a little raw HTML, because
-Markdown has no syntax of its own for it:
+Markdown has no syntax of its own for it. (If you open **Raw** view, you will
+see `<!-- markdownlint-disable MD033 -->` comments around raw HTML blocks; those
+are only for this repository's Markdown linter — GitHub itself does not need
+them in issues, pull requests, or READMEs.)
 
 <!-- markdownlint-disable MD033 -->
 <details>
@@ -269,6 +312,12 @@ GitHub renders LaTeX-style math between dollar signs. Inline math sits in a
 sentence: a release that fixes $n$ bugs and adds $m$ features has
 $n + m$ entries in its notes.
 
+> [!TIP]
+> Two literal dollar signs in the same paragraph (for example, writing a price
+> range without escaping) can accidentally trigger inline math on GitHub.
+> Escape a literal dollar sign as `\$` (giving \$10 to \$20) or wrap a shell
+> variable in backticks (`$HOME`).
+
 A block of math goes between double dollar signs:
 
 $$
@@ -291,7 +340,8 @@ when you need them, since they do not read well in the raw source.
   the command palette.
 - Subscript and superscript: water is H<sub>2</sub>O, and 2<sup>10</sup> is 1024.
 - Inserted text: the deadline moved to <ins>Friday</ins>.
-- A forced line break inside one line of text: first part<br>second part.
+- Line breaks inside a table cell use `<br>` (shown in the [Tables](#tables)
+  section above).
 <!-- markdownlint-enable MD033 -->
 
 ## Escaping and comments
@@ -325,14 +375,14 @@ Use one only where a heading would not already do the job.
 | Line breaks | [Text and emphasis](#text-and-emphasis) |
 | Blockquotes, nested quotes, alerts | [Quotes and alerts](#quotes-and-alerts) |
 | Unordered, ordered, nested and task lists | [Lists](#lists) |
-| Tables with alignment | [Tables](#tables) |
-| Fenced code, diff blocks | [Code](#code) |
+| Tables with alignment and `<br>` cells | [Tables](#tables) |
+| Fenced code, diff, nested fences, PR suggestions, colour chips | [Code](#code) |
 | Mermaid diagram | [Diagrams](#diagrams) |
-| Links, reference links, anchors, images | [Links and images](#links-and-images) |
+| Links, reference links, anchors, images, `<picture>`, GitHub refs | [Links and images](#links-and-images) |
 | Footnotes | [Footnotes](#footnotes) |
 | Collapsible section | [Collapsible sections](#collapsible-sections) |
-| Math | [Math](#math) |
-| `kbd`, subscript, superscript | [Inline HTML extras](#inline-html-extras) |
+| Math and literal `\$` escaping | [Math](#math) |
+| `kbd`, subscript, superscript, `<ins>` | [Inline HTML extras](#inline-html-extras) |
 | Escaping, hidden comments | [Escaping and comments](#escaping-and-comments) |
 | Emoji, horizontal rule | [Emoji and rules](#emoji-and-rules) |
 
