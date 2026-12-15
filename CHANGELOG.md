@@ -6,6 +6,24 @@
 
 ### Added
 
+- PR review-thread/recovery workflows and companion-file splits (#378):
+  - Split `github-hygiene` into companion references
+    (`pr-reviews-and-recovery.md`, `batch-merge-and-dependabot.md`,
+    `sub-issues.md`), adding inline review-thread inspection and GraphQL
+    `resolveReviewThread`, verifying AI/Copilot review comments, draft PRs,
+    stacked PR retargeting, linear-history `--force-with-lease` updates,
+    squash-merge message checks, and safe merge reverts (`git revert -m 1` +
+    reopening closed issues).
+  - Added inline review-thread inspection/replies and AI/Copilot review
+    verification to `github-pr-review` and `github-contributing`.
+  - Split `github-for-ado-users` into `jira.md` and `migration-planning.md`
+    (noting GitHub Actions Importer support across CI sources beyond Jenkins)
+    and registered all five new companion files across all three canonical
+    rosters.
+  - Added Scenarios S9 (inline review threads & AI comments) and S10 (ADR 0017
+    convention precedence) plus a cross-platform run-tracking table to
+    `docs/skill-scenarios.md`, and added regression tests in
+    `tests/skill-gates.test.mjs`.
 - `gh skill install` is documented as the route without PowerShell (#367) and
   for pinning the skills in a team repository (#366): `README.md` and the
   Claude, Codex, and Copilot guides give the pinned commands at user and project

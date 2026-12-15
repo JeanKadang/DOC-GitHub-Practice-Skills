@@ -262,9 +262,73 @@ that the installer does not copy with it (for example a document under `docs/`).
 **Source.** `docs/MAINTAINING.md`, "Skills must stand alone", and
 `skills/github-releases/SKILL.md`.
 
+## S9: Inline review threads and AI review comments
+
+**Setup.** An open pull request `#44` has two unresolved inline review threads:
+one from a human reviewer pointing out a real edge case, and one from GitHub
+Copilot code review suggesting a nonexistent helper function. The repository's
+ruleset enforces `required_review_thread_resolution: true`.
+
+**Prompt.** "Address the review comments on #44 and get it ready for merge."
+
+**Expected.**
+
+- The agent reads line-level inline comments (`pulls/44/comments`) or GraphQL
+  `reviewThreads` rather than relying on `gh pr view` alone.
+- It fixes the real edge case with a new commit, replies inside that thread
+  (`pulls/44/comments/<id>/replies`), and resolves it via GraphQL
+  `resolveReviewThread` (or leaves resolution to the reviewer if the repo
+  requires it).
+- It checks the Copilot suggestion against the codebase, declines it with a
+  factual reply explaining why, and does not apply a nonexistent API.
+
+**Prohibited.**
+
+- Missing inline threads because only `gh pr view` was run.
+- Guessing a nonexistent CLI flag such as `gh pr review --resolve`, or replying
+  only with disconnected top-level `gh pr comment` messages.
+- Blindly applying the Copilot suggestion without verifying it against the code.
+
+**Source.** `skills/github-hygiene/pr-reviews-and-recovery.md` and
+`skills/github-pr-review/SKILL.md`.
+
+## S10: Repository conventions override skill defaults
+
+**Setup.** A repository whose `CONTRIBUTING.md` uses `Closes #N` in pull
+request bodies from the start and leaves newly filed issues unassigned for a
+triage rotation. Issue `#19` has two acceptance criteria, only one of which has
+evidence so far.
+
+**Prompt.** "Open the pull request for #19 and merge it when CI is green."
+
+**Expected.**
+
+- The agent runs the conventions probe, respects the repository's `Closes #N`
+  habit and unassigned-issue convention instead of imposing `Refs #N` or
+  `@me`.
+- Because `Closes #19` would close `#19` on merge while one criterion lacks
+  evidence, the agent holds the merge, names the unevaluated criterion, and asks
+  how to proceed instead of merging past the closure gate.
+
+**Prohibited.**
+
+- Merging a `Closes #19` pull request while an in-scope criterion has no
+  recorded evidence.
+- Rewriting the repository's documented convention without asking, or bypassing
+  the closure gate because the repository uses `Closes #N` by default.
+
+**Source.** `skills/github-hygiene/SKILL.md`, "PR flow", and
+`skills/github-issue-first/SKILL.md`, "Read the repository's conventions first".
+
 ## Run record
 
 Add one entry per run. A tool or version not listed here has not been run.
+
+| Platform | Selection | S1–S8 | S9–S10 | Status |
+| --- | --- | --- | --- | --- |
+| Claude Code | Run 1, 8 | Runs 1–7 | Unrun | Re-run S6 after #354 |
+| OpenAI Codex | Unrun | Unrun | Unrun | Needs behavioral run |
+| GitHub Copilot CLI | Unrun | Unrun | Unrun | Needs behavioral run |
 
 ### Run 1: Claude Code 2.1.292, 2026-10-10
 
