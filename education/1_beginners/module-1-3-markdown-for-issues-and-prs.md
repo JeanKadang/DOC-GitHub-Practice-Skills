@@ -243,6 +243,7 @@ line 4 using default colour
 </details>
 
 This looks related to #<your earlier issue> and #<your earlier pull request>.
+Assigned to @<your-username> for a quick reproduction check.
 
 ## Acceptance criteria
 

@@ -79,7 +79,7 @@ the shape differs, or where there is nothing to land on.
 | Epic, Feature, User Story, Task | An epic issue with **sub-issues** | Do not rebuild every level; one level of sub-issues usually does. |
 | Boards | Projects | A view over issues, not the source of truth. |
 | Queries (WIQL) | Issue search and saved Projects views | Much less powerful; plan for that. |
-| Pipelines | Actions | A different system. YAML in `.github/workflows/`, no converter. |
+| Pipelines | Actions | A different system. YAML in `.github/workflows/`; GitHub Actions Importer can draft a starting point, not a drop-in conversion. |
 | Branch policies | Rulesets | Required reviews and required checks. |
 | Pull request | Pull request | A straight mapping. |
 | Test Plans | **No equivalent** | Decide where test cases live before you need them. |

@@ -238,6 +238,7 @@ Discussions section.
 
 ---
 
-Next: the optional [Module 3.1: Branch protection and rulesets](../3_advanced/module-3-1-branch-protection-and-rulesets.md)
+Next: [Module 2.10: When a push is blocked](module-2-10-when-a-push-is-blocked.md),
+then the optional [Module 3.1: Branch protection and rulesets](../3_advanced/module-3-1-branch-protection-and-rulesets.md)
 (Modules 3.1 to 3.6 are independent — read them in any order, or only the
-ones relevant to you)
+ones relevant to you).

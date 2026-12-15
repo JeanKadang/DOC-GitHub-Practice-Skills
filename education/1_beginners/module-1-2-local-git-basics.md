@@ -13,14 +13,15 @@ command line: it teaches the four things the web UI hides from you that
 bite people the first time they hit them for real — staging, conflicts, and
 undoing a mistake — plus the everyday clone/push/pull loop.
 
-Nothing later requires it — every module from here on still works entirely
-through the web UI. This session is for if and when you want the command
-line for yourself; do it before Module 2.1 if you plan to use `git`/`gh`
-locally while working through the rest of the program.
-
-![Three undo commands: restore is a pencil eraser and the edit is gone, revert is a void slip that adds a correction and is safe to share, reset tears out pages and rewrites history.](../graphics/module-1-2-local-git-basics-undo.svg)
+Several later hands-on modules (Modules 1.5 to 1.7, 2.4, 3.6, 4.9, 4.12, and
+4.13) assume a local clone or VS Code, with paper alternatives where noted. Do
+this module before Module 1.5 and Module 2.1 if you plan to use `git` or `gh`
+locally (or use the visual [VS Code lessons](../lessons/vscode/README.md) if
+you prefer VS Code's Source Control buttons first).
 
 ![Three files on a desk. Two are packed into a staging box with git add; the box is sealed and labeled with git commit. The third file stays on the desk.](../graphics/module-1-2-local-git-basics.svg)
+
+![Three undo commands: restore is a pencil eraser and the edit is gone, revert is a void slip that adds a correction and is safe to share, reset tears out pages and rewrites history.](../graphics/module-1-2-local-git-basics-undo.svg)
 
 ## Learning objectives
 
@@ -73,18 +74,19 @@ mistakes come from not knowing which one you're looking at.
 flowchart LR
     A[Working tree<br/>files on disk, as you edited them] -->|git add| B[Staging area<br/>what the NEXT commit will contain]
     B -->|git commit| C[Commit<br/>a permanent snapshot in history]
-    C -.->|git restore --staged| B
-    B -.->|git restore| A
+    B -.->|git restore --staged| A
 ```
 
 What this shows: `git add` doesn't save your work — it marks it as "ready
-to be included next time you commit." The commit is the only one of the
-three that's actually permanent history.
+to be included next time you commit," and `git restore --staged` unstages it
+back to the working tree without deleting your edits. The commit is the only
+one of the three that's actually permanent history (and `git restore <file>`
+discards uncommitted edits in the working tree — see "Undoing a mistake" below).
 
 Try it:
 
 ```bash
-git checkout -b session-2-<your-name>
+git checkout -b module-1-2-<your-name>
 echo "My scratch line" >> CONTRIBUTORS.md
 git status                 # working tree: modified, not staged
 git add CONTRIBUTORS.md
@@ -101,7 +103,7 @@ which of the three states you're in, every time.
 You already cloned once, in Setup. The other two:
 
 ```bash
-git push -u origin session-2-<your-name>   # send your branch to GitHub
+git push -u origin module-1-2-<your-name>   # send your branch to GitHub
 git pull                                    # bring down changes others pushed
 ```
 
@@ -141,8 +143,8 @@ loses either version; it stops and asks you to decide.
    git checkout -b conflict-b-<your-name>
    ```
 
-3. On `conflict-a-<your-name>`, edit the **first line** of `CONTRIBUTORS.md`, commit,
-   and push it.
+3. Switch back to `conflict-a-<your-name>` (`git checkout conflict-a-<your-name>`),
+   edit the **first line** of `CONTRIBUTORS.md`, commit, and push it.
 4. Switch to `conflict-b-<your-name>` (`git checkout conflict-b-<your-name>`), edit that **same
    first line** to something different, commit, and try to merge
    `conflict-a-<your-name>` into it:
@@ -207,7 +209,7 @@ the conflict exercise left you on `conflict-b-<your-name>` with a merge commit, 
 undo):
 
 ```bash
-git checkout session-2-<your-name>
+git checkout module-1-2-<your-name>
 git status                       # checkpoint: on your scratch branch, clean tree
 git log --oneline -1             # checkpoint: shows "Scratch line for Module 1.2"
 
@@ -252,5 +254,7 @@ Discussions section.
 
 ---
 
-Next: [Module 1.3: Markdown for issues and pull requests](module-1-3-markdown-for-issues-and-prs.md),
-then [Module 2.1: Issue-first and the closure gate](../2_intermediate/module-2-1-issue-first-and-closure-gate.md)
+Next: [Module 1.5: What never goes in a repository](module-1-5-what-never-goes-in-a-repo.md)
+(or if you haven't done [Module 1.3](module-1-3-markdown-for-issues-and-prs.md) and
+[Module 1.4](module-1-4-finding-your-way-around-a-repo.md) yet, read those too before
+[Module 2.1: Issue-first and the closure gate](../2_intermediate/module-2-1-issue-first-and-closure-gate.md)).

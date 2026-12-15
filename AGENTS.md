@@ -35,11 +35,12 @@ parallel tracks — GitHub workflow (the original content) and LLM/VS Code
 tooling (how a colleague uses Copilot/Claude Code day to day). The LLM track
 is about colleague *usage* of AI tooling; it does not change what
 `skills/*/SKILL.md` covers, which stays GitHub-workflow-only policy for the
-agent itself. Per ADR 0009, folders are numbered for reading order
-(`0_prerequisites/` → `1_beginners/` → `2_intermediate/` → `3_advanced/`,
-with a `4_next-level/` tier reserved but not yet populated), and the LLM
-track's Pre-requisite page is required reading, not optional — its later
-tiers (Basics, Intermediate, Advanced, Extra) stay optional as written.
+agent itself. Per ADR 0009 and ADR 0011, folders are numbered for reading order
+(`0_prerequisites/` → `1_beginners/` → `2_intermediate/` → `3_advanced/` →
+`4_next-step/`, which holds built advanced modules and a plan, alongside the
+visual `lessons/` quick-start track), and the LLM track's Pre-requisite page is
+required reading, not optional — its later tiers (Basics, Intermediate,
+Advanced, Next step) stay optional as written.
 
 ## Commands
 

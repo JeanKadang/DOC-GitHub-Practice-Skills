@@ -1,47 +1,37 @@
 # Colleague GitHub Training Program
 
-> [!TIP]
-> Start with [Trailhead Lab and the visual lessons](lessons/README.md) for
-> short exercises in
-> [GitHub](lessons/github/README.md), [VS Code](lessons/vscode/README.md),
-> [GitHub Copilot](lessons/copilot/README.md) and [AI literacy](lessons/ai/README.md).
-> Use the numbered modules below for the full curriculum.
+This is self-paced training material **for people** — colleagues learning GitHub,
+moving from Azure DevOps, GitLab, Jira, Bitbucket, or Jenkins, and working day to
+day with VS Code, IntelliJ IDEA, GitHub Copilot, and AI assistants.
 
-This is training material **for people** — colleagues learning how to use
-GitHub and how this team specifically works. It's a different surface from
-`skills/*/SKILL.md`, which teaches an AI coding agent the same workflow.
-Where this program describes a policy the skills already state precisely
-(the closure gate, issue-first, branch conventions), it points at the
-relevant skill file by name rather than restating it, so the two can't
-silently drift apart. Moving or releasing `education/` on its own means
-bundling the specific skill files it references alongside it, not copying
-this repo's `skills/` folder wholesale or rewriting their content into
-education prose — see ADR 0008. `node scripts/package-education.mjs --out
-<folder>` builds that bundle, with a manifest of versions, licence, source
-commit, and file hashes (ADR 0013).
+**Two ways in — pick the one that fits your time:**
 
-**Folder numbers signal reading order** (per ADR 0009, refining ADR 0007):
-`0_prerequisites/` → `1_beginners/` → `2_intermediate/` → `3_advanced/`.
-`0_prerequisites/` holds required reading (Modules 0.1 to 0.3 on version
-control, Git and GitHub, Module 0.5 on the kinds of tools, and Module 0.6 on LLM
-assistants — most colleagues use an AI coding assistant, so that page is no
-longer optional) plus nine conditional pages (Module 0.4 for teams moving from
-GitLab, Module 0.9 for Azure DevOps, Module 0.10 for Jira, Module 0.12 for Bitbucket, Module 0.13 for Jenkins, Module 0.14 for managed accounts and GHE.com, Modules 0.7 and 0.8 to set up VS Code, Git, GitHub and an AI
-assistant, and Module 0.11 for the same in IntelliJ IDEA, only if you don't already have them). [`4_next-step/`](4_next-step/module-plan.md) holds a plan for content beyond
-Module 3.6, and the modules built from it so far, Modules 4.1, 4.9, 4.10, 4.12 and 4.13. `examples/`,
-`facilitator-guide.md` and `pilot-kit.md` sit outside the numbered sequence — lookup
-references, not steps to work through in order.
+| Goal | Start here | Time |
+| --- | --- | --- |
+| **Quick hands-on start** (12 interactive choices + short visual exercises in your own practice repo) | [Trailhead Lab and the visual lessons](lessons/README.md) ([GitHub](lessons/github/README.md), [VS Code](lessons/vscode/README.md), [GitHub Copilot](lessons/copilot/README.md), [AI literacy](lessons/ai/README.md)) | 15–90 min |
+| **New to version control, Git, or GitHub** | [Module 0.1](0_prerequisites/module-0-1-what-is-version-control.md) → [0.2](0_prerequisites/module-0-2-what-is-git.md) → [0.3](0_prerequisites/module-0-3-what-is-github.md) → [0.5](0_prerequisites/module-0-5-what-kinds-of-tools-are-these.md) → [0.6](0_prerequisites/module-0-6-what-is-an-llm-assistant.md) → [1.1](1_beginners/module-1-1-getting-started.md) | 1–2 sittings |
+| **Coming from ADO, GitLab, Jira, Bitbucket, or Jenkins** | [Module 0.3](0_prerequisites/module-0-3-what-is-github.md) → your platform page ([0.9 ADO](0_prerequisites/module-0-9-coming-from-azure-devops.md), [0.4 GitLab](0_prerequisites/module-0-4-coming-from-gitlab.md), [0.10 Jira](0_prerequisites/module-0-10-coming-from-jira.md), [0.12 Bitbucket](0_prerequisites/module-0-12-coming-from-bitbucket.md), [0.13 Jenkins](0_prerequisites/module-0-13-coming-from-jenkins.md), or [0.14 Managed accounts](0_prerequisites/module-0-14-using-github-with-a-managed-account.md)) → [0.5](0_prerequisites/module-0-5-what-kinds-of-tools-are-these.md) & [0.6](0_prerequisites/module-0-6-what-is-an-llm-assistant.md) | ~45 min |
+| **Working with VS Code, Copilot, and AI assistants** | [Module 0.6](0_prerequisites/module-0-6-what-is-an-llm-assistant.md) → [visual Copilot & AI lessons](lessons/copilot/README.md) → [Modules 1.6](1_beginners/module-1-6-skills-instructions-and-mcp.md), [1.7](1_beginners/module-1-7-working-with-an-assistant-day-to-day.md), [2.9](2_intermediate/module-2-9-safety-with-skills-and-mcp-servers.md), [4.1](4_next-step/module-4-1-reviewing-changes-an-ai-agent-wrote.md), [4.9](4_next-step/module-4-9-using-copilot-as-a-pull-request-reviewer.md), [4.10](4_next-step/module-4-10-assigning-issues-to-the-copilot-coding-agent.md), [4.13](4_next-step/module-4-13-writing-an-instruction-file-for-your-repository.md) | Pick by topic |
+| **Team workflow & maintainer depth** | [Module 2.1](2_intermediate/module-2-1-issue-first-and-closure-gate.md) → [2.10](2_intermediate/module-2-10-when-a-push-is-blocked.md), then pick from [3.1–3.6](#materials) and [4.x](4_next-step/module-plan.md) | Pick by topic |
 
-**Tools:** use the GitHub web interface for issues and pull requests. The
-program uses **VS Code or the command line** for local Git work (issue #178).
+**How the visual lessons and numbered modules relate:** [Trailhead Lab and the
+visual lessons](lessons/README.md) are the short quick-start on-ramp — they use a
+small self-created practice repository ([`lessons/sandbox.md`](lessons/sandbox.md)).
+The numbered folders below (`0_prerequisites/` → `1_beginners/` →
+`2_intermediate/` → `3_advanced/` → `4_next-step/`) are the full curriculum,
+with deeper exercises in a shared team sandbox (or paper paths where noted).
+`examples/`, `at-a-glance.md`, `facilitator-guide.md`, and `pilot-kit.md` are
+lookup and facilitation references outside the reading sequence.
+
+**Tools:** use the GitHub web interface for issues and pull requests, and
+**VS Code, IntelliJ IDEA (`Module 0.11`), or the command line** for local Git
+work.
 
 ## Where do I start?
 
-What this shows: how your existing background routes you to the right
-starting point — nobody needs to sit through material for a background
-they don't have. Modules 0.5 (kinds of tools) and 0.6 (LLM assistants) are
-required for everyone, regardless of background, which is why every branch below
-converges into them before Module 1.1.
+What this shows: how your existing background routes you through the numbered
+curriculum — skip material for tools you do not use. Modules 0.5 (kinds of tools)
+and 0.6 (LLM assistants) are required for everyone before Module 1.1.
 
 ```mermaid
 flowchart TD
@@ -51,7 +41,7 @@ flowchart TD
     S0b --> S0c[Module 0.3: What Is GitHub?]
     Q1 -- No --> Q2{Coming from GitLab, Azure DevOps, Bitbucket, Jenkins or Jira, not GitHub?}
     Q2 -- Yes --> GL3[Module 0.3: What Is GitHub?]
-    GL3 --> GL4[Module 0.4: Coming from GitLab,<br/>Module 0.9: Azure DevOps,<br/>Module 0.10: Jira,<br/>Module 0.12: Bitbucket, or<br/>Module 0.13: Jenkins<br/>then the mapping skill:<br/>github-for-gitlab-users for GitLab, or<br/>github-for-ado-users for the others]
+    GL3 --> GL4[Module 0.4: Coming from GitLab,<br/>Module 0.9: Azure DevOps,<br/>Module 0.10: Jira,<br/>Module 0.12: Bitbucket, or<br/>Module 0.13: Jenkins<br/>plus 0.14 for managed accounts]
     Q2 -- No --> T5[Module 0.5: What kinds of tools are these?]
     GL4 --> T5
     S0c --> T5
@@ -59,10 +49,10 @@ flowchart TD
     LLM0 --> S1[Module 1.1: Getting Started]
     S1 --> S3[Module 1.3: Markdown for issues and pull requests]
     S3 --> S4[Module 1.4: Finding your way around a repository]
-    S4 --> Q3{Want the command line,<br/>not just the web UI?}
-    Q3 -- Yes --> Q4{Git and VS Code<br/>already installed?}
+    S4 --> Q3{Want local Git / editor setup,<br/>not just the web UI?}
+    Q3 -- Yes --> Q4{Git and VS Code or IntelliJ<br/>already set up?}
     Q3 -- No --> M2a[Module 2.1: Issue-first and the closure gate]
-    Q4 -- No --> Extra[Modules 0.7 and 0.8:<br/>set up VS Code, Git, GitHub, an assistant]
+    Q4 -- No --> Extra[Modules 0.7 and 0.8 for VS Code,<br/>or Module 0.11 for IntelliJ IDEA]
     Q4 -- Yes --> S2[Module 1.2: Local Git Basics]
     Extra --> S2
     S2 --> S5[Module 1.5: What never goes in a repository]
@@ -78,17 +68,17 @@ flowchart TD
     M2g --> M2h[Module 2.8: Why the rules exist]
     M2h --> M2i[Module 2.9: Safety with skills and MCP servers]
     M2i --> M2j[Module 2.10: When a push is blocked]
-    M2j --> M3[Modules 3.1-3.6: pick any, in any order - all optional]
+    M2j --> M3[Modules 3.1-3.6 and 4.x: pick any relevant topic]
 ```
 
-| Background | Start here |
+| Background or task | Start here |
 | --- | --- |
 | Never used version control | [Module 0.1: What Is Version Control?](0_prerequisites/module-0-1-what-is-version-control.md), [Module 0.2: What Is Git?](0_prerequisites/module-0-2-what-is-git.md) and [Module 0.3: What Is GitHub?](0_prerequisites/module-0-3-what-is-github.md), then [Module 1.1: Getting Started](1_beginners/module-1-1-getting-started.md) |
 | You write issues or pull requests and want them to read well | [Module 1.3: Markdown for issues and pull requests](1_beginners/module-1-3-markdown-for-issues-and-prs.md) |
 | You want to find out what changed in a repository, and why, or whether something is already reported | [Module 1.4: Finding your way around a repository](1_beginners/module-1-4-finding-your-way-around-a-repo.md) |
 | You are about to commit files and want to know what must never go in a repository | [Module 1.5: What never goes in a repository](1_beginners/module-1-5-what-never-goes-in-a-repo.md) (do Module 1.2 first) |
-| Comfortable in the GitHub web UI, ready for the command line, Git/VS Code already installed | [Module 1.2: Local Git Basics](1_beginners/module-1-2-local-git-basics.md) |
-| Ready for the command line but no Git or VS Code installed yet, or Git has no name and email set | [Module 0.7: Set up VS Code](0_prerequisites/module-0-7-set-up-vs-code.md) and [Module 0.8: Connect VS Code to Git, GitHub and an AI assistant](0_prerequisites/module-0-8-connect-vs-code-to-git-github-and-an-llm.md), then [Module 1.2](1_beginners/module-1-2-local-git-basics.md) |
+| Comfortable in the GitHub web UI, ready for the command line, Git/VS Code already installed | [Module 1.2: Local Git Basics](1_beginners/module-1-2-local-git-basics.md) (or [VS Code visual lessons](lessons/vscode/README.md)) |
+| Ready for local Git but no Git or VS Code installed yet, or Git has no name and email set | [Module 0.7: Set up VS Code](0_prerequisites/module-0-7-set-up-vs-code.md) and [Module 0.8: Connect VS Code to Git, GitHub and an AI assistant](0_prerequisites/module-0-8-connect-vs-code-to-git-github-and-an-llm.md), then [Module 1.2](1_beginners/module-1-2-local-git-basics.md) |
 | Your team works in IntelliJ IDEA, not VS Code | [Module 0.11: Use IntelliJ IDEA with Git, GitHub and an AI assistant](0_prerequisites/module-0-11-use-intellij-idea-with-git-github-and-an-llm.md), after the Git steps of Module 0.8, then [Module 1.2](1_beginners/module-1-2-local-git-basics.md) |
 | Some git knowledge, new to this team's process | [Module 2.1: Issue-first and the closure gate](2_intermediate/module-2-1-issue-first-and-closure-gate.md) |
 | Comfortable with the workflow, want your issues to be easier for others to act on | [Module 2.3: Writing a good issue](2_intermediate/module-2-3-writing-a-good-issue.md) |
@@ -97,15 +87,18 @@ flowchart TD
 | You are unsure whether something is an issue, a Discussion, or a recorded decision | [Module 2.6: Where does this thought belong?](2_intermediate/module-2-6-where-does-this-thought-belong.md) |
 | You want to propose a change to a repository you do not maintain | [Module 2.7: Contributing to someone else's repository](2_intermediate/module-2-7-contributing-to-someone-elses-repo.md) |
 | You want the reasons behind this team's rules, to follow them with judgment | [Module 2.8: Why the rules exist](2_intermediate/module-2-8-why-the-rules-exist.md) |
-| You use an AI assistant and want to know about skills, instruction files, and MCP servers | [Module 1.6: Skills, instruction files, and MCP servers](1_beginners/module-1-6-skills-instructions-and-mcp.md) (after the LLM prerequisite) |
-| You use an AI assistant in your editor every day and want a safe routine for it | [Module 1.7: Working with an AI assistant day to day](1_beginners/module-1-7-working-with-an-assistant-day-to-day.md) (after Module 1.6) |
+| You use an AI assistant and want to know about skills, instruction files, and MCP servers | [Module 1.6: Skills, instruction files, and MCP servers](1_beginners/module-1-6-skills-instructions-and-mcp.md) (after Module 0.6) |
+| You use an AI assistant in your editor every day and want a safe routine for it | [Module 1.7: Working with an AI assistant day to day](1_beginners/module-1-7-working-with-an-assistant-day-to-day.md) (after Module 1.6; quick visual version in [lessons/copilot](lessons/copilot/README.md)) |
+| You want to understand model choices and Thinking effort | [AI literacy visual lessons](lessons/ai/README.md) (after Module 0.6) |
 | Your push or merge was refused by a secret check, a ruleset, a file-size limit or a rule you cannot see | [Module 2.10: When a push is blocked](2_intermediate/module-2-10-when-a-push-is-blocked.md) (after Module 1.5 and Module 2.2) |
 | You are about to add a skill or an MCP server you did not write | [Module 2.9: Safety with skills and MCP servers](2_intermediate/module-2-9-safety-with-skills-and-mcp-servers.md) (after Module 1.6) |
 | You want an assistant to follow this repository's conventions (test command, commit format, off-limits files) | [Module 4.13: Writing an instruction file for your repository](4_next-step/module-4-13-writing-an-instruction-file-for-your-repository.md) (after Module 1.6 and Module 2.9) |
-| You review pull requests that an AI assistant or coding agent wrote | [Module 4.1: Reviewing changes an AI agent wrote](4_next-step/module-4-1-reviewing-changes-an-ai-agent-wrote.md) (after the LLM prerequisite, Module 2.2, and Module 3.5) |
+| You review pull requests that an AI assistant or coding agent wrote | [Module 4.1: Reviewing changes an AI agent wrote](4_next-step/module-4-1-reviewing-changes-an-ai-agent-wrote.md) (after Module 0.6, Module 2.2, and Module 3.5) |
+| You want to use GitHub Copilot as a pull request reviewer | [Module 4.9: Using Copilot as a pull request reviewer](4_next-step/module-4-9-using-copilot-as-a-pull-request-reviewer.md) (after Module 2.2 and Module 3.5) |
+| You want to assign a well-scoped issue to the GitHub Copilot coding agent | [Module 4.10: Assigning issues to the Copilot coding agent](4_next-step/module-4-10-assigning-issues-to-the-copilot-coding-agent.md) (after Module 2.1 and Module 3.5) |
 | Your team's CI is a `.gitlab-ci.yml` and you must move it to GitHub Actions | [Module 4.12: Moving a GitLab pipeline to GitHub Actions](4_next-step/module-4-12-moving-a-gitlab-pipeline-to-actions.md) (after Module 0.4, Module 1.1, and Module 3.5) |
-| Already know GitLab, Azure DevOps or Jira, not GitHub | [Module 0.3: What Is GitHub?](0_prerequisites/module-0-3-what-is-github.md) (including account protection), then [Module 0.4: Coming from GitLab](0_prerequisites/module-0-4-coming-from-gitlab.md), [Module 0.9: Coming from Azure DevOps](0_prerequisites/module-0-9-coming-from-azure-devops.md) or [Module 0.10: Coming from Jira](0_prerequisites/module-0-10-coming-from-jira.md), then `skills/github-for-gitlab-users/SKILL.md` (GitLab) or `skills/github-for-ado-users/SKILL.md` (Azure DevOps, and its "Coming from Jira" section for Jira) for the full mapping |
-| Already know Bitbucket or Jenkins, not GitHub | [Module 0.3: What Is GitHub?](0_prerequisites/module-0-3-what-is-github.md), then [Module 0.12: Coming from Bitbucket](0_prerequisites/module-0-12-coming-from-bitbucket.md) or [Module 0.13: Coming from Jenkins](0_prerequisites/module-0-13-coming-from-jenkins.md), then `skills/github-for-ado-users/SKILL.md` ("Planning a migration to GitHub") |
+| Already know GitLab, Azure DevOps or Jira, not GitHub | [Module 0.3: What Is GitHub?](0_prerequisites/module-0-3-what-is-github.md) (including account protection), then [Module 0.4: Coming from GitLab](0_prerequisites/module-0-4-coming-from-gitlab.md), [Module 0.9: Coming from Azure DevOps](0_prerequisites/module-0-9-coming-from-azure-devops.md) or [Module 0.10: Coming from Jira](0_prerequisites/module-0-10-coming-from-jira.md), then `skills/github-for-gitlab-users/SKILL.md` (GitLab) or `skills/github-for-ado-users/SKILL.md` (Azure DevOps, plus `jira.md` for Jira) for the full mapping |
+| Already know Bitbucket or Jenkins, not GitHub | [Module 0.3: What Is GitHub?](0_prerequisites/module-0-3-what-is-github.md), then [Module 0.12: Coming from Bitbucket](0_prerequisites/module-0-12-coming-from-bitbucket.md) or [Module 0.13: Coming from Jenkins](0_prerequisites/module-0-13-coming-from-jenkins.md), then `skills/github-for-ado-users/migration-planning.md` |
 | Your company creates your GitHub account for you through the company login (a managed account), or uses GHE.com | [Module 0.3: What Is GitHub?](0_prerequisites/module-0-3-what-is-github.md), then [Module 0.14: Using GitHub with a managed account](0_prerequisites/module-0-14-using-github-with-a-managed-account.md) |
 
 **Whatever your background: read [Module 0.5: What kinds of tools are these?](0_prerequisites/module-0-5-what-kinds-of-tools-are-these.md)
@@ -114,33 +107,34 @@ before Module 1.1 too.** They are required, not optional — most colleagues end
 up using an AI coding assistant, and Module 0.6 covers the two things that have
 actually surprised people so far.
 
-Planning to work from the command line at all? Do [Module 1.2: Local Git
-Basics](1_beginners/module-1-2-local-git-basics.md) before Module 2.1 — it
-covers staging, conflicts, and undoing a mistake, none of which the web-UI
+Planning to work from the command line or local editor at all? Do [Module 1.2:
+Local Git Basics](1_beginners/module-1-2-local-git-basics.md) (or the visual
+[VS Code lessons](lessons/vscode/README.md)) before Module 1.5 and Module 2.1 —
+it covers staging, conflicts, and undoing a mistake, none of which the web-UI
 path in Module 1.1 touches.
 
 Modules 2.1 and 2.2 build on each other — do 2.1 first. Modules 2.3 to 2.10 build on
-2.1 and are best read after 2.2. Modules 3.1-3.6 are
+2.1 and are best read after 2.2. Modules 3.1-3.6 and the built 4.x modules are
 each independent and optional; read any subset, in any order, based on
-what's relevant to you. Each module is sized to fit a single sitting
-(15-50 minutes) rather than blocking out a full session.
+what's relevant to you. Individual modules range from 5 to 60 minutes, sized so
+each fits in a single sitting.
 
 This program is primarily self-paced: work through it solo, at your own
 pace, with the modules above as your only guide. A facilitator-led session
 is still fully supported — modules mark optional group activities inline,
-so either mode works from the same files. Modules 1.2 to 1.7 and Modules 2.1, 2.2, 2.3,
-2.4, 2.5, 2.6, 3.1, 3.2, and 3.6 include hands-on steps in a shared **sandbox practice repo** (a
-throwaway repo set up for exactly this purpose, never a real project). Ask
-your team's facilitator or onboarding buddy for access to it before you
-start one of those modules — `education/facilitator-guide.md` has their
-setup checklist if you're the one setting it up. Module 2.7 instead uses a
-separate public practice repository, because a private sandbox can't normally
-be forked.
+so either mode works from the same files. Modules 1.1 to 1.7, 2.1 to 2.6, 3.1,
+3.2, 3.6, 4.9, 4.10, and 4.12 include hands-on steps in a shared **sandbox
+practice repo** (a throwaway repo set up for exactly this purpose, never a real
+project; `4.9` and `4.10` also include paper paths). Ask your team's facilitator
+or onboarding buddy for access to it before you start one of those modules —
+`education/facilitator-guide.md` has their setup checklist if you're the one
+setting it up. Module 2.7 instead uses a separate public practice repository,
+because a private sandbox can't normally be forked.
 
 ## What's covered
 
 What this shows: the topic areas grouped by tier, at a glance, so you can
-judge which Module 3 topics are relevant to you without reading their
+judge which Module 3 and 4 topics are relevant to you without reading their
 full content.
 
 ```mermaid
@@ -182,6 +176,7 @@ mindmap
         Nothing syncs
       Module 0.11: IntelliJ IDEA setup - conditional
         Same steps, different menus
+        Junie Ask and Code modes
       Module 0.12: Coming from Bitbucket - conditional
         Branch permissions become rulesets
         Freeze before you migrate
@@ -191,7 +186,6 @@ mindmap
       Module 0.14: Managed accounts and GHE.com - conditional
         The account lives inside the company
         Check the account and address
-        Junie Ask and Code modes
     1: Beginners
       Module 1.1: Getting Started
         What is a commit
@@ -393,3 +387,15 @@ graphic and that each file has a title and description and no script.
 - [Write the issue like a prompt](graphics/module-4-10-assigning-issues-to-the-copilot-coding-agent.svg) — Module 4.10.
 - [Rewrite, do not rename](graphics/module-4-12-moving-a-gitlab-pipeline-to-actions.svg) — Module 4.12.
 - [What goes in an instruction file](graphics/module-4-13-writing-an-instruction-file-for-your-repository.svg) — Module 4.13.
+
+## For maintainers
+
+This program is a human-facing surface separate from `skills/*/SKILL.md` (which
+teaches AI coding agents the same workflow). Where a lesson depends on a rule
+the skills already state precisely (the closure gate, issue-first, branch
+conventions), it cites the skill file by name rather than restating it so the
+two cannot silently drift apart. Folder numbering and module numbers stay
+stable so links do not break (ADR 0009, ADR 0011, ADR 0015). Releasing or
+copying `education/` standalone bundles only the referenced skill files via
+`node scripts/package-education.mjs --out <folder>`, with a manifest of
+versions, licence, source commit, and file hashes (ADR 0008, ADR 0013).

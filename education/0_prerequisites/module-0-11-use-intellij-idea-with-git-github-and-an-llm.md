@@ -15,8 +15,9 @@ sign-ins.
 ![Five VS Code things and where they live in IntelliJ IDEA: the Accounts icon becomes Settings, Version Control, GitHub; Source Control becomes the Git menu; Extensions become Plugins; Copilot Chat becomes the GitHub Copilot plugin; agent approvals become Junie modes, with brave mode not recommended.](../graphics/module-0-11-use-intellij-idea-with-git-github-and-an-llm.svg)
 
 **Permissions:** permission to install software on your machine; a GitHub
-account (with single sign-on if your organization requires it); for company
-repositories, your company initials and company email, as in Module 0.8 step 2.
+account (with single sign-on if your organization requires it); for work
+repositories, the author name and work email your organization requires, as in
+Module 0.8 step 2.
 
 **Starting state:** IntelliJ IDEA is installed. Git may or may not be, and Git may
 or may not know who you are.

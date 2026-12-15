@@ -199,9 +199,10 @@ file: which step failed, the exact error line, and what you think caused it. Do 
 re-run the job and do not edit anything yet.
 
 **Step 5: fix the cause, not the symptom.** Make the file available in the `test`
-job by adding a `download-artifact` step before `grep` (with `name: dist` and
-`path: dist/`), then push. Check that `build` and `test` pass. The `deploy` job is
-skipped on the pull request because of its `if:`, which is what you want.
+job by adding an `actions/download-artifact@v4` step before `grep` (with
+`name: dist` and `path: dist/`), then push. Check that `build` and `test` pass.
+The `deploy` job is skipped on the pull request because of its `if:`, which is
+what you want.
 
 **Step 6: confirm the deploy job's boundary.** Merge the pull request (in the
 sandbox you merge your own, as in Module 1.1; in a real repository merging is the
@@ -250,7 +251,7 @@ The four lines from Step 1:
 - The masked `DEPLOY_TOKEN` became a secret on the `staging` environment, read by
   the `deploy` job because that job names the environment.
 
-The failure: the `test` job's log shows the checkout, then `grep: dist/app.txt: No such
+The failure: the `test` job's log goes straight to `grep: dist/app.txt: No such
 file or directory`. The cause is not the grep. The `build` job wrote `dist/app.txt` on
 its own runner, and the `test` job started on a fresh one. The fix is the missing
 download step.
