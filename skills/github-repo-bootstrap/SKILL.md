@@ -187,11 +187,11 @@ criterion still needs evidence before merge.
 
 Query GitHub after setup and compare actual state with the approved design:
 visibility, default branch, merge methods, branch deletion, Issues, Projects,
-Wiki, Actions permissions, security controls, rulesets, and release state. Fix or
-record every difference before declaring bootstrap complete.
+Wiki, Discussions, Actions permissions, security controls, rulesets, and release
+state. Fix or record every difference before declaring bootstrap complete.
 
 ```bash
-gh repo view --json visibility,defaultBranchRef,deleteBranchOnMerge,hasIssuesEnabled,hasProjectsEnabled,hasWikiEnabled,mergeCommitAllowed,squashMergeAllowed,rebaseMergeAllowed
+gh repo view --json visibility,defaultBranchRef,deleteBranchOnMerge,hasIssuesEnabled,hasProjectsEnabled,hasWikiEnabled,hasDiscussionsEnabled,mergeCommitAllowed,squashMergeAllowed,rebaseMergeAllowed
 gh api repos/{owner}/{repo}/actions/permissions/workflow
 gh api repos/{owner}/{repo} --jq '.security_and_analysis'
 gh api repos/{owner}/{repo}/private-vulnerability-reporting --jq .enabled

@@ -2,7 +2,7 @@
 
 A dated record of what has actually been checked against each tool that is meant
 to consume these skills, and what has not. It exists so a support claim never
-rests on "the installer copies the files". Last updated 2026-10-10.
+rests on "the installer copies the files". Last updated 2026-11-12.
 
 Two kinds of evidence are kept apart:
 

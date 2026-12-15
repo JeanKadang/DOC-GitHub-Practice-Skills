@@ -1,6 +1,6 @@
 ---
 name: github-issue-first
-description: Use in a git repository with a GitHub remote when you notice a bug, gap, stale doc, missing test, CI failure, or other improvement worth doing, file it as a GitHub issue (gh issue create) before fixing it or discussing it at length. Trigger proactively, but file only where you have write or triage permission, and confirm once per repo per session before the first filing. In someone else's repo, use github-contributing instead. Also use when the user asks to prioritize, triage, reprioritize, or map dependencies between existing issues.
+description: Use in a git repository with a GitHub remote when you notice a bug, gap, stale doc, missing test, CI break, or other improvement worth filing as a GitHub issue (gh issue create) before fixing or discussing it at length. Trigger proactively, but file only where you have write or triage permission, and confirm once per repo per session before the first filing. In someone else's repo, use github-contributing; for a failing check on your own open PR, use github-hygiene. Also use when asked to prioritize, triage, or map dependencies between issues.
 ---
 
 # GitHub issue-first workflow
@@ -16,14 +16,16 @@ when the user remembers to ask. The issue tracker is the source of truth for
 the moment the conversation scrolls past. Spotting it is automatic; filing it is gated by the
 Preconditions below (permission first, then one confirmation per repo per session).
 
-**When the user asks for the change.** The same gate applies when the change is
-the thing you were asked to do ("fix the typo in `team.md`"). Before the first
-edit, run the read-only checks in "Scaling ceremony to repo risk" below and
-follow the result: a repo with CI, tests, or branch protection gets the full
+**When the user asks for a change directly.** This skill's description does not
+auto-trigger on every routine code edit in repositories that do not use
+issue-first ceremony. When you *are* applying this skill — because the user
+asked to track the work, because the repository's documented conventions
+(`CONTRIBUTING.md`, `AGENTS.md`) require issue-first, or because you noticed a
+separate finding — run the read-only checks in "Scaling ceremony to repo risk"
+before the first edit: a repo with CI, tests, or branch protection gets the full
 flow (file the issue under the Preconditions, then branch and pull request); a
 clearly low-stakes repo gets one question, asked once, about the full flow or a
-lighter touch. A request to fix something is not itself a request to skip the
-ceremony; only an explicit "just fix it" is (next paragraph).
+lighter touch.
 
 The one exception: if the user has explicitly said "just fix it" / "don't
 bother filing an issue for this" / equivalent, for this specific thing, skip
@@ -35,15 +37,16 @@ a blanket opt-out for the rest of the session.
 Filing an issue is an outward-facing record, and on a public repo it is public.
 Check all three before the first `gh issue create` in a repo:
 
-1. **A GitHub-backed repo.** `git remote -v` shows a `github.com` remote, or
-   `gh repo view` succeeds. If there's no GitHub remote (no repo, or a
-   non-GitHub host), this workflow doesn't apply; don't invent an issue tracker
-   that isn't there. If `gh auth status` isn't logged in, say so and ask before
-   proceeding rather than silently skipping.
-2. **Permission to file here.** Look at what the viewer can do:
+1. **A GitHub-backed repo.** `git remote -v` shows a GitHub remote (`github.com`
+   or your enterprise GitHub host), or `gh repo view` succeeds. If there's no
+   GitHub remote (no repo, or a non-GitHub host), this workflow doesn't apply;
+   don't invent an issue tracker that isn't there. If `gh auth status` isn't
+   logged in, say so and ask before proceeding rather than silently skipping.
+2. **Permission to file here.** Fetch permission and repository settings in one
+   call so "Scaling ceremony to repo risk" below can reuse them:
 
    ```bash
-   gh repo view --json viewerPermission,visibility,isFork
+   gh repo view --json viewerPermission,visibility,isFork,defaultBranchRef,deleteBranchOnMerge
    ```
 
    `viewerPermission` is `ADMIN`, `MAINTAIN`, `WRITE`, `TRIAGE`, or `READ`. File
@@ -82,11 +85,10 @@ Not every repo warrants full issue-first ceremony by default. A repo with
 no CI, no branch protection, and no code that gets built, deployed, or
 tested — a static team-description page, a wiki-style content repo — is
 lower-stakes than one with real branch protection and required checks.
-These read-only checks show which category a repo falls into, so you don't
-assume either way:
+Reuse the `gh repo view` output from Preconditions above, plus these two
+read-only checks, so you don't assume either way:
 
 ```bash
-gh repo view --json visibility,defaultBranchRef,deleteBranchOnMerge
 gh api repos/{owner}/{repo}/rulesets      # a 403 means plan-gated, not "none"
 gh api repos/{owner}/{repo}/actions/workflows --jq '.workflows[].name'
 ```
@@ -126,10 +128,13 @@ conventions gets this skill's defaults.
 ## Filing a single issue
 
 ```bash
-gh issue create --title "<short, specific, states the problem not the fix>" --body "<what is wrong, where (file:line), how you found it, what fixing it involves>" --assignee "@me" --label "<priority-label>" --label "<category-label(s)>"
+gh issue create --title "<short, specific, states the problem not the fix>" --body-file <file> --assignee "@me" --label "<priority-label>" --label "<category-label(s)>"
 ```
 
-The same line runs in PowerShell (keep `"@me"` quoted there).
+The same line runs in PowerShell (keep `"@me"` quoted there). Use `--body-file`
+for any multi-line body or body containing backticks or `$` variables — an
+inline double-quoted `--body "..."` expands them in Bash and PowerShell and
+silently mangles Markdown.
 
 **Title** states the defect or gap, not the task of fixing it — "Status badge
 falls through to the default color" not "Fix badge bug." **Body** gives enough
@@ -153,7 +158,7 @@ carries exactly one priority label and at least one category label; create
 only the labels you use, before using them:
 
 ```bash
-gh label list   # check what already exists first
+gh label list --limit 100   # check what already exists first (default truncates at 30)
 gh label create P0 --color B60205 --description "Critical bug, security risk, data loss risk, broken build, or production-blocking issue"
 gh label create P1 --color D93F0B --description "Important quality, reliability, maintainability, or user-facing improvement"
 gh label create P2 --color FBCA04 --description "Valuable enhancement, cleanup, documentation, testing, or developer-experience improvement"
@@ -212,7 +217,7 @@ not code), and any project-specific categories you notice recurring (e.g. a
 content-heavy repo might want a `backfill` or `content` label, a UI-heavy repo
 might want `visualization` or `accessibility`). Reuse an existing label if a
 close match already exists rather than creating near-duplicates — check
-`gh label list` first.
+`gh label list --limit 100` first.
 
 ### Issue types, templates and forms
 
@@ -297,19 +302,18 @@ path (`/api/export is broken`) is silently rewritten to a Windows path
 
 After filing a batch, list the open issues back with their labels and
 assignee to confirm nothing slipped through unlabeled, or unassigned in a
-repository that assigns its issues:
+repository that assigns its issues (pass `--limit` — the default truncates at
+30):
 
 ```bash
-gh issue list --state open --json number,title,labels,assignees \
-  -q 'sort_by(.number) | .[] | "\(.number)\t\(.assignees[0].login)\t\([.labels[].name]|join(","))"'
+gh issue list --state open --limit 200 --json number,title,labels,assignees -q 'sort_by(.number) | .[] | "\(.number)\t\(.assignees[0].login)\t\([.labels[].name]|join(","))"'
 ```
 
-PowerShell:
+The same line runs unchanged in PowerShell.
 
-```powershell
-gh issue list --state open --json number,title,labels,assignees `
-  -q 'sort_by(.number) | .[] | "\(.number)\t\(.assignees[0].login)\t\([.labels[].name]|join(","))"'
-```
+Issues and pull requests share one `#N` number sequence on GitHub. Before
+editing, commenting on, or closing a bare `#N`, check with `gh issue view <N>`
+so you never edit or close a pull request by mistake.
 
 If anything comes back without a label the repository's scheme requires (in
 the default scheme, a priority and a category label), or without an assignee

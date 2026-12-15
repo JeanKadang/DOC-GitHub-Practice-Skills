@@ -156,7 +156,7 @@ labels appear automatically.
 **Every label named here must exist on the repo and actually be applied**, or the
 category silently never matches — a category keyed on a label nobody creates is
 indistinguishable from a working one until a release ships without it. Cross-check
-the config against `gh label list` before trusting it.
+the config against `gh label list --limit 100` before trusting it.
 
 Preview what it would produce before tagging:
 
@@ -194,7 +194,7 @@ A release is its own PR, separate from feature PRs, then a tag. The shape is the
 | Renaming a CI job or matrix leg without updating the ruleset | The old required check never reports and blocks every PR; update the ruleset in the same change (add the new name after it passes, drop the old when its job is gone) |
 | Requiring 1 approval on a solo repo | Locks you out; require status checks only until a second maintainer exists |
 | Release notes all landing in "Other Changes" | Categories match **PR** labels — label the PR, not just the issue |
-| A `release.yml` category keyed on a label that doesn't exist | Silently never matches; cross-check against `gh label list` |
+| A `release.yml` category keyed on a label that doesn't exist | Silently never matches; cross-check against `gh label list --limit 100` |
 | Tagging from a stale local main | `git checkout main && git pull` immediately before `git tag` |
 | Reading the current version from the last tag | Read the repo's version file — tag and manifest drift apart |
 | Using milestones as sprints | Milestones are release buckets; iterations belong on a Projects board |
